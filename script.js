@@ -60,6 +60,7 @@
       el.style.setProperty('--i', g === '.rejilla > li' && document.querySelector('.rejilla-grande') ? i % 2 : i);
     });
   }
+  document.querySelectorAll('[data-r]').forEach(el => el.classList.add('revelar'));
   servicios?.classList.add('revelar');
   const vista = new IntersectionObserver(entradas => {
     for (const e of entradas) {

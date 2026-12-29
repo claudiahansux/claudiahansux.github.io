@@ -2,7 +2,7 @@
 
 Página de inicio del portfolio. HTML, CSS y JavaScript sin dependencias ni compilación.
 
-- `index.html`, `proyectos.html`, `contacto.html`: contenido. El español es el texto normal y el inglés va en `data-en`
+- `index.html`, `proyectos.html`, `cecotec.html`, `contacto.html`: contenido. El español es el texto normal y el inglés va en `data-en`
 - `styles.css`: estilos; los tokens del diseño están al principio, en `:root`
 - `script.js`: interacciones
 - `assets/`: imágenes y tipografía Familjen Grotesk (licencia OFL)
