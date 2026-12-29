@@ -90,7 +90,6 @@ main { display: grid; gap: var(--hueco); padding-block: var(--hueco) 52px; }
 .proyectos { padding-block: 31px; padding-right: 40px; }
 .rejilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .rejilla-grande { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; }
-.rejilla-grande li:first-child { grid-column: 1 / -1; }
 .proyecto { display: block; text-decoration: none; position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--radio-proyecto); transition: transform .45s var(--suave), box-shadow .45s; }
 .proyecto::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--tinta); border-radius: inherit; pointer-events: none; }
 .proyecto img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--suave); }
@@ -155,7 +154,6 @@ main { display: grid; gap: var(--hueco); padding-block: var(--hueco) 52px; }
   .hero { grid-template-columns: minmax(0, 1fr); }
   .retrato { width: min(88%, 340px); margin-inline: auto; }
   .rejilla { grid-template-columns: minmax(0, 1fr); }
-  .rejilla-grande li:first-child { grid-column: auto; }
   .nav { flex-wrap: wrap; gap: 0; padding-block: 10px; }
   .logo { width: 180px; }
   .menu { width: 100%; margin: 0; }
