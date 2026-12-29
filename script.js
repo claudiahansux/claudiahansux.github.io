@@ -57,7 +57,7 @@
   for (const g of grupos) {
     document.querySelectorAll(g).forEach((el, i) => {
       el.classList.add('revelar');
-      el.style.setProperty('--i', i);
+      el.style.setProperty('--i', g === '.rejilla > li' && document.querySelector('.rejilla-grande') ? i % 2 : i);
     });
   }
   servicios?.classList.add('revelar');
