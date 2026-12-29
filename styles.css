@@ -400,3 +400,58 @@ main { display: grid; gap: var(--hueco); padding-block: var(--hueco) 52px; }
   .estados { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) { .estados { grid-template-columns: minmax(0, 1fr); } .movil { border-radius: 48px; } .pantalla { border-radius: 38px; padding-inline: 20px; } .caso .ft h3 { font-size: 24px; } .caso .ft .sub-ft { font-size: 15px; } .meta { padding-inline: 16px; } .caso .ft .pasos-hoy { font-size: 38px; } .datos > div { padding-inline: 14px; } .datos b { font-size: 21px; } }
+
+/* ---------- Tram ---------- */
+.tram { --c-claro: #dcf1ec; --c-medio: #8cc7bc; --c-texto: #1c7562; --c-oscuro: #0d2b26; --rojo: #c41e3f; }
+.tram .claro { --caja: var(--c-claro); }
+.tram .oscura .fase, .tram .menta { color: #a9dccf; }
+.tram .oscura.media { background: #18594e; }
+.tram .rosa { margin-top: 16px; color: #ff9fae; } .tram .menta { margin-top: 16px; }
+.tram .fuerte { font-weight: 600; }
+.con-arte { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; overflow: hidden; }
+.con-arte .ficha { grid-column: 1 / -1; }
+.con-arte h1 { font-size: clamp(38px, 5.4vw, 78px); }
+.arte { margin-right: calc(-1 * var(--aire)); width: calc(100% + var(--aire)) !important; max-width: none; }
+.partida { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(24px, 5vw, 72px); align-items: center; }
+.caso .partida [data-r] { margin-top: 0; }
+.partida h2 + p { margin-top: 20px; } .partida p + p { margin-top: 14px; }
+.red { width: 100%; height: auto; overflow: visible; font: 600 15px "Familjen Grotesk", sans-serif; }
+.red .linea-red { font-size: 21px; font-weight: 700; fill: var(--c-texto); } .red .suave { fill: #4d5c59; font-size: 16px; }
+.red .incognita { font-size: 40px; font-weight: 700; fill: var(--rojo); }
+.red .duda { animation: duda 1.6s linear infinite; }
+@keyframes duda { to { stroke-dashoffset: -30; } }
+.red-cifras { margin-top: 8px; }
+.red-cifras li { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: baseline; padding: 9px 0; border-bottom: 1px solid #d9d9d9; }
+.red-cifras b { font-size: clamp(26px, 2.2vw, 32px); line-height: 1.15; }
+.barras .alerta i { background-image: linear-gradient(var(--rojo), var(--rojo)); }
+.friccion th[scope=row] { width: 18%; color: var(--c-texto); font-weight: 700; } .friccion td { width: 41%; } .friccion td b { display: none; }
+.personas.dos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dos p + p + p { margin-top: 12px; }
+.caso .blueprint { min-width: 860px; border-collapse: separate; border-spacing: 8px; margin: -8px; width: calc(100% + 16px); table-layout: fixed; }
+.blueprint th, .caso .blueprint td { border: 0; } .blueprint thead th, .blueprint thead td { padding: 0 6px 6px !important; background: none !important; }
+.blueprint tbody th { color: var(--c-texto); padding: 0 8px 0 0 !important; }
+.caso .blueprint td { padding: 14px 16px; border-radius: 16px; background: #fff; line-height: 1.3; vertical-align: middle; }
+.caso .blueprint tr:nth-child(2) td { background: #b2dcd2; } .caso .blueprint tr:nth-child(3) td { background: #1c7562; color: #fff; } .caso .blueprint tr:nth-child(4) td { background: #0d2b26; color: #fff; }
+.tarjetas li { padding: clamp(18px, 1.8vw, 26px); border-radius: 26px; background: var(--c-claro); }
+.tarjetas li:nth-child(3) { background: #fae3e7; } .tarjetas li:nth-child(3) h3 { color: #94122c; }
+.moviles img, .soportes img { filter: drop-shadow(0 12px 20px rgb(0 0 0 / .14)); }
+.moviles .dato { margin-top: 24px; }
+.soportes { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) clamp(20px, 2.4vw, 32px); align-items: start; }
+.s-a-bordo { grid-column: span 8; } .s-panel { grid-column: span 4; }
+.s-marquesina, .s-maquina { grid-column: span 6; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(18px, 2vw, 28px); align-items: center; }
+.s-a-bordo figcaption, .s-panel figcaption { margin-top: 20px; }
+
+@media (max-width: 960px) {
+  .con-arte { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
+  .partida { grid-template-columns: minmax(0, 1fr); } .red { max-width: 560px; }
+  .moviles { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 20px; margin-inline: calc(-1 * var(--aire)); padding: 0 var(--aire) 24px; scroll-padding-inline: var(--aire); }
+  .moviles li { flex: 0 0 min(62vw, 230px); scroll-snap-align: start; }
+}
+@media (max-width: 700px) {
+  .con-arte { grid-template-columns: minmax(0, 1fr); } .arte { width: calc(82% + var(--aire)) !important; margin-left: auto; }
+  .personas.dos { grid-template-columns: minmax(0, 1fr); }
+  .tarjetas { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .soportes > figure { grid-column: 1 / -1; }
+  .friccion thead { display: none; } .friccion tr { display: block; padding: 16px 0; border-bottom: 1px solid #d9d9d9; }
+  .caso .friccion th, .caso .friccion td { display: block; width: auto; padding: 0; border: 0; } .friccion td { margin-top: 10px; } .friccion td b { display: block; }
+}
+@media (max-width: 480px) { .s-marquesina, .s-maquina { grid-template-columns: minmax(0, 1fr); } .s-marquesina img, .s-maquina img { max-width: 260px; } }
