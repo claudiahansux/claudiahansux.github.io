@@ -12,5 +12,3 @@ Para verla en local, abre `index.html` en el navegador.
 ## Pendiente
 
 Páginas de cada proyecto.
-
-Currículum en PDF: enlazarlo en `index.html` y quitar `boton-inactivo`.

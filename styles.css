@@ -191,6 +191,3 @@ main { display: grid; gap: var(--hueco); padding-block: var(--hueco) 52px; }
   .js .servicios span { opacity: 1; }
 }
 @media (max-width: 340px) { #correo { font-size: 15px; } }
-
-/* Botón sin enlace todavía (currículum pendiente) */
-.boton-inactivo, .boton-inactivo:hover { background: var(--caja); color: var(--gris); border-color: var(--gris); cursor: not-allowed; transform: none; }
