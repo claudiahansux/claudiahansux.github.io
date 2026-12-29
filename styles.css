@@ -455,3 +455,8 @@ main { display: grid; gap: var(--hueco); padding-block: var(--hueco) 52px; }
   .caso .friccion th, .caso .friccion td { display: block; width: auto; padding: 0; border: 0; } .friccion td { margin-top: 10px; } .friccion td b { display: block; }
 }
 @media (max-width: 480px) { .s-marquesina, .s-maquina { grid-template-columns: minmax(0, 1fr); } .s-marquesina img, .s-maquina img { max-width: 260px; } }
+
+.contexto { display: grid; grid-template-columns: minmax(0, 1.491fr) minmax(0, 1.104fr); gap: clamp(12px, 1.4vw, 20px); }
+.contexto img { display: block; height: 100%; object-fit: cover; border-radius: var(--radio-proyecto); }
+.contexto img:first-child { grid-column: 1 / -1; }
+@media (max-width: 700px) { .contexto { grid-template-columns: minmax(0, 1fr); } }
