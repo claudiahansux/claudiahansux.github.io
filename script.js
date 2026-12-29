@@ -1,0 +1,104 @@
+{
+  const calma = matchMedia('(prefers-reduced-motion: reduce)');
+  const nav = document.querySelector('.nav');
+  const petalos = [...document.querySelectorAll('.petalos')];
+
+  // Idioma: el español está en el HTML y el inglés en los atributos data-en
+  const servicios = document.querySelector('.servicios');
+  const textos = [...document.querySelectorAll('[data-en]')].map(el => ({ el, es: el.innerHTML, en: el.dataset.en }));
+  const etiquetas = [...document.querySelectorAll('[data-en-aria-label]')].map(el => ({ el, es: el.getAttribute('aria-label'), en: el.dataset.enAriaLabel }));
+  const imagenes = [...document.querySelectorAll('[data-en-alt]')].map(el => ({ el, es: el.alt, en: el.dataset.enAlt }));
+  const botonesIdioma = [...document.querySelectorAll('[data-idioma]')];
+  let idioma = 'es';
+
+  // Separa los servicios para que se iluminen uno a uno
+  const separarServicios = () => {
+    if (!servicios) return;
+    const partes = servicios.textContent.split(' / ');
+    servicios.replaceChildren(...partes.flatMap((texto, i) => {
+      const s = document.createElement('span');
+      s.style.setProperty('--i', i);
+      s.textContent = (i ? '/ ' : '') + texto;
+      return i ? [' ', s] : [s];
+    }));
+  };
+  const ponerIdioma = nuevo => {
+    idioma = nuevo;
+    document.documentElement.lang = nuevo;
+    for (const t of textos) t.el.innerHTML = t[nuevo];
+    for (const t of etiquetas) t.el.setAttribute('aria-label', t[nuevo]);
+    for (const t of imagenes) t.el.alt = t[nuevo];
+    for (const b of botonesIdioma) b.setAttribute('aria-pressed', b.dataset.idioma === nuevo);
+    separarServicios();
+  };
+  let guardado = 'es';
+  try { guardado = localStorage.getItem('idioma') || 'es'; } catch { /* sin almacenamiento */ }
+  ponerIdioma(guardado === 'en' ? 'en' : 'es');
+  for (const b of botonesIdioma) b.addEventListener('click', () => {
+    ponerIdioma(b.dataset.idioma);
+    try { localStorage.setItem('idioma', idioma); } catch { /* sin almacenamiento */ }
+  });
+
+  // Menú hamburguesa en móvil
+  const hamburguesa = document.querySelector('.hamburguesa');
+  const menu = document.getElementById('menu');
+  const abrirMenu = si => {
+    hamburguesa.setAttribute('aria-expanded', si);
+    menu.classList.toggle('abierto', si);
+  };
+  hamburguesa.addEventListener('click', () => abrirMenu(hamburguesa.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) abrirMenu(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('abierto')) { abrirMenu(false); hamburguesa.focus(); }
+  });
+
+  // Los bloques aparecen al entrar en pantalla
+  const grupos = ['.hero-texto > *', '.rejilla > li', '.proposito h2, .principios li', '.contacto:not(.pagina) h2, .contacto:not(.pagina) .botones'];
+  for (const g of grupos) {
+    document.querySelectorAll(g).forEach((el, i) => {
+      el.classList.add('revelar');
+      el.style.setProperty('--i', i);
+    });
+  }
+  servicios?.classList.add('revelar');
+  const vista = new IntersectionObserver(entradas => {
+    for (const e of entradas) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('visto');
+      vista.unobserve(e.target);
+      // Se limpian las clases para no retrasar los estados hover
+      if (e.target !== servicios) setTimeout(() => e.target.classList.remove('revelar', 'visto'), 1600);
+    }
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.revelar').forEach(el => vista.observe(el));
+
+  // Las flores giran un poco con el scroll
+  let pendiente = false;
+  const alScroll = () => {
+    pendiente = false;
+    nav.classList.toggle('flotando', scrollY > 30);
+    if (calma.matches) return;
+    for (const p of petalos) {
+      const r = p.ownerSVGElement.getBoundingClientRect();
+      const d = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      const giro = p.closest('.hero') ? scrollY / innerHeight * 14 : Math.max(-1, Math.min(1, d)) * 12;
+      p.style.setProperty('--giro', giro.toFixed(2) + 'deg');
+    }
+  };
+  addEventListener('scroll', () => {
+    if (!pendiente) { pendiente = true; requestAnimationFrame(alScroll); }
+  }, { passive: true });
+  alScroll();
+
+  // El botón del correo abre el gestor de correo y además copia la dirección
+  const aviso = document.getElementById('aviso');
+  let reloj;
+  document.getElementById('correo')?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('claudiahans12@gmail.com');
+      aviso.textContent = idioma === 'en' ? 'Email copied.' : 'Correo copiado.';
+      clearTimeout(reloj);
+      reloj = setTimeout(() => { aviso.textContent = ''; }, 3000);
+    } catch { /* sin permiso para copiar: el enlace sigue funcionando */ }
+  });
+}
