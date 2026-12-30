@@ -73,6 +73,34 @@
   }, { threshold: 0.1 });
   document.querySelectorAll('.revelar').forEach(el => vista.observe(el));
 
+  // Filtros de proyectos: el filtro activo queda en la dirección (proyectos.html#web)
+  const botonesFiltro = [...document.querySelectorAll('[data-filtro]')];
+  if (botonesFiltro.length) {
+    const proyectos = [...document.querySelectorAll('[data-tipo]')];
+    const recuento = document.getElementById('recuento');
+    const filtrar = tipo => {
+      let n = 0;
+      for (const li of proyectos) {
+        const ver = tipo === 'todos' || li.dataset.tipo.split(' ').includes(tipo);
+        li.hidden = !ver;
+        li.classList.remove('revelar', 'visto', 'entra');
+        if (!ver) continue;
+        void li.offsetWidth; // reinicia la animación de entrada
+        li.style.setProperty('--i', n++);
+        li.classList.add('entra');
+      }
+      for (const b of botonesFiltro) b.setAttribute('aria-pressed', b.dataset.filtro === tipo);
+      recuento.textContent = idioma === 'en' ? `${n} project${n === 1 ? '' : 's'}` : `${n} proyecto${n === 1 ? '' : 's'}`;
+    };
+    const desdeDireccion = () => botonesFiltro.find(b => b.dataset.filtro === location.hash.slice(1))?.dataset.filtro;
+    for (const b of botonesFiltro) b.addEventListener('click', () => {
+      filtrar(b.dataset.filtro);
+      try { history.replaceState(null, '', b.dataset.filtro === 'todos' ? location.pathname + location.search : '#' + b.dataset.filtro); } catch { /* la vista previa puede no permitirlo */ }
+    });
+    addEventListener('hashchange', () => { const f = desdeDireccion(); if (f) filtrar(f); });
+    if (desdeDireccion()) filtrar(desdeDireccion());
+  }
+
   // Las flores giran un poco con el scroll
   let pendiente = false;
   const alScroll = () => {

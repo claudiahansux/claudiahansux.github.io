@@ -460,3 +460,17 @@ main { display: grid; gap: var(--hueco); padding-block: var(--hueco) 52px; }
 .contexto img { display: block; height: 100%; object-fit: cover; border-radius: var(--radio-proyecto); }
 .contexto img:first-child { grid-column: 1 / -1; }
 @media (max-width: 700px) { .contexto { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Filtros de proyectos ---------- */
+.filtros { display: none; }
+.js .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.filtros button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 18px; border: 1px solid var(--tinta); border-radius: 99px; background: none; color: var(--tinta); font: 500 18px/1 "Familjen Grotesk", sans-serif; cursor: pointer; transition: background-color .25s, color .25s; }
+.filtros small { font-size: 14px; color: var(--gris); transition: color .25s; }
+.filtros button[aria-pressed=true] { background: var(--tinta); color: #fff; }
+.filtros button[aria-pressed=true] small { color: #cfcfcf; }
+.rejilla li[hidden] { display: none; }
+.rejilla li.entra { animation: entra .5s var(--suave) backwards; animation-delay: calc(var(--i, 0) * 50ms); }
+@keyframes entra { from { opacity: 0; translate: 0 16px; } }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (hover: hover) { .filtros button[aria-pressed=false]:hover { background: var(--petalo); } }
+@media (max-width: 700px) { .filtros button { padding: 0 15px; font-size: 17px; } }

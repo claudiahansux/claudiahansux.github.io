@@ -38,32 +38,42 @@
 
   <section class="caja proyectos pagina">
       <h1 data-en="Projects">Proyectos</h1>
+      <div class="filtros" role="group" aria-label="Filtrar proyectos" data-en-aria-label="Filter projects">
+        <button type="button" data-filtro="todos" aria-pressed="true"><span data-en="All">Todos</span> <small>9</small></button>
+        <button type="button" data-filtro="app" aria-pressed="false"><span data-en="App">App</span> <small>3</small></button>
+        <button type="button" data-filtro="web" aria-pressed="false"><span data-en="Web">Web</span> <small>2</small></button>
+        <button type="button" data-filtro="research" aria-pressed="false"><span data-en="UX research">UX research</span> <small>3</small></button>
+        <button type="button" data-filtro="branding" aria-pressed="false"><span data-en="Branding">Branding</span> <small>3</small></button>
+        <button type="button" data-filtro="redes" aria-pressed="false"><span data-en="Social media">Redes sociales</span> <small>2</small></button>
+        <button type="button" data-filtro="editorial" aria-pressed="false"><span data-en="Editorial">Editorial</span> <small>1</small></button>
+      </div>
+      <p class="oculto" id="recuento" role="status"></p>
       <ul class="rejilla rejilla-grande">
-        <li id="cecotec"><a class="proyecto" href="cecotec.html">
+        <li id="cecotec" data-tipo="app research"><a class="proyecto" href="cecotec.html">
           <img src="assets/img/cecotec-900.webp" srcset="assets/img/cecotec-900.webp 900w, assets/img/cecotec-1600.webp 1600w" sizes="(max-width: 700px) 90vw, (max-width: 1440px) 44vw, 616px" width="1600" height="1200" alt="Cecotec. La app que sigue contigo después de pagar. Diseño de una app de e-commerce centrada en el usuario, con Design Thinking." data-en-alt="Cecotec. The app that stays with you after checkout. User-centred e-commerce app design, using Design Thinking.">
         </a></li>
-        <li id="tram"><a class="proyecto" href="tram.html">
+        <li id="tram" data-tipo="app research"><a class="proyecto" href="tram.html">
           <img src="assets/img/tram-900.webp" srcset="assets/img/tram-900.webp 900w, assets/img/tram-1600.webp 1600w" sizes="(max-width: 700px) 90vw, (max-width: 1440px) 44vw, 616px" width="1600" height="1200" alt="Tram Barcelona. Cambiar de tram sin perderse. Diseño de servicio en equipo: design sprint de 5 horas." data-en-alt="Tram Barcelona. Changing trams without getting lost. Team service design: a 5-hour design sprint.">
         </a></li>
-        <li id="drecera"><article class="proyecto">
+        <li id="drecera" data-tipo="web branding redes"><article class="proyecto">
           <img src="assets/img/drecera-900.webp" srcset="assets/img/drecera-900.webp 900w, assets/img/drecera-1600.webp 1600w" sizes="(max-width: 700px) 90vw, (max-width: 1440px) 44vw, 616px" width="1600" height="1200" alt="Drecera sense fructosa. Un atajo para comer sin fructosa. Marca, ilustración y web con causa social (TFG)." data-en-alt="Drecera sense fructosa. A shortcut to fructose-free eating. Branding, illustration and web for a social cause (final degree project).">
         </article></li>
-        <li id="fittrack"><a class="proyecto" href="fittrack.html">
+        <li id="fittrack" data-tipo="app"><a class="proyecto" href="fittrack.html">
           <img src="assets/img/fittrack-900.webp" srcset="assets/img/fittrack-900.webp 900w, assets/img/fittrack-1600.webp 1600w" sizes="(max-width: 700px) 90vw, (max-width: 1440px) 44vw, 616px" width="1600" height="1200" loading="lazy" alt="FitTrack. Un login que avisa antes de fallar. Mejora del inicio de sesión de una app deportiva." data-en-alt="FitTrack. A login that warns you before it fails. Improving the login of a sports app.">
         </a></li>
-        <li id="bonpreu"><article class="proyecto">
+        <li id="bonpreu" data-tipo="research"><article class="proyecto">
           <img src="assets/img/bonpreu-900.webp" srcset="assets/img/bonpreu-900.webp 900w" sizes="(max-width: 700px) 90vw, (max-width: 1440px) 44vw, 616px" width="1600" height="1200" loading="lazy" alt="Bonpreu. Del código postal al congelador. Mapa de la compra online en Bonpreu. Ejercicio académico." data-en-alt="Bonpreu. From postcode to freezer. Customer journey map of online shopping at Bonpreu. Academic exercise.">
         </article></li>
-        <li id="lartesana"><article class="proyecto">
+        <li id="lartesana" data-tipo="web branding"><article class="proyecto">
           <img src="assets/img/lartesana-900.webp" srcset="assets/img/lartesana-900.webp 900w, assets/img/lartesana-1600.webp 1600w" sizes="(max-width: 700px) 90vw, (max-width: 1440px) 44vw, 616px" width="1600" height="1200" loading="lazy" alt="L’artesana. El sabor de Italia, también en pantalla. Identidad y diseño web responsive de una pizzería." data-en-alt="L’artesana. The taste of Italy, on screen too. Identity and responsive web design for a pizzeria.">
         </article></li>
-        <li id="bruma"><article class="proyecto">
+        <li id="bruma" data-tipo="branding"><article class="proyecto">
           <img src="assets/img/bruma-900.webp" srcset="assets/img/bruma-900.webp 900w, assets/img/bruma-1600.webp 1600w" sizes="(max-width: 700px) 90vw, (max-width: 1440px) 44vw, 616px" width="1600" height="1200" loading="lazy" alt="Bruma Coffee. Del origen andino a tu bandeja de entrada. Identidad de marca y email design para Bruma Coffee." data-en-alt="Bruma Coffee. From the Andes to your inbox. Brand identity and email design for Bruma Coffee.">
         </article></li>
-        <li id="vincent"><article class="proyecto">
+        <li id="vincent" data-tipo="editorial"><article class="proyecto">
           <img src="assets/img/vincent-900.webp" srcset="assets/img/vincent-900.webp 900w, assets/img/vincent-1600.webp 1600w" sizes="(max-width: 700px) 90vw, (max-width: 1440px) 44vw, 616px" width="1600" height="1200" loading="lazy" alt="Vincent y su amor por Japón. De la idea a la portada, con ayuda de la IA. Manga sobre Van Gogh y el ukiyo-e. Ejercicio académico." data-en-alt="Vincent y su amor por Japón. From idea to cover, with help from AI. Manga about Van Gogh and ukiyo-e. Academic exercise.">
         </article></li>
-        <li id="noir-et-blanc"><article class="proyecto">
+        <li id="noir-et-blanc" data-tipo="redes"><article class="proyecto">
           <img src="assets/img/noir-et-blanc-900.webp" srcset="assets/img/noir-et-blanc-900.webp 900w, assets/img/noir-et-blanc-1600.webp 1600w" sizes="(max-width: 700px) 90vw, (max-width: 1440px) 44vw, 616px" width="1600" height="1200" loading="lazy" alt="Noir et Blanc. De la noticia al carrusel. Infografía para Instagram sobre la nueva regulación de la trufa." data-en-alt="Noir et Blanc. From news story to carousel. Instagram infographic on the new truffle regulation.">
         </article></li>
       </ul>
