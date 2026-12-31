@@ -34,8 +34,9 @@
     for (const b of botonesIdioma) b.setAttribute('aria-pressed', b.dataset.idioma === nuevo);
     separarServicios();
   };
-  let guardado = 'es';
-  try { guardado = localStorage.getItem('idioma') || 'es'; } catch { /* sin almacenamiento */ }
+  // Primera visita: catalán si es el idioma principal del dispositivo; si no, español. Después manda lo que elija la persona
+  let guardado = /^ca\b/i.test(navigator.language || '') ? 'ca' : 'es';
+  try { guardado = localStorage.getItem('idioma') || guardado; } catch { /* sin almacenamiento */ }
   ponerIdioma(['ca', 'en'].includes(guardado) ? guardado : 'es');
   for (const b of botonesIdioma) b.addEventListener('click', () => {
     ponerIdioma(b.dataset.idioma);
