@@ -11,15 +11,18 @@
   const botonesIdioma = [...document.querySelectorAll('[data-idioma]')];
   let idioma = 'es';
 
-  // Separa los servicios para que se iluminen uno a uno
+  // Separa los servicios en palabras para que se escriban una tras otra, como a mano
   const separarServicios = () => {
     if (!servicios) return;
-    const partes = servicios.textContent.split(' / ');
-    servicios.replaceChildren(...partes.flatMap((texto, i) => {
+    let inicio = 0;
+    servicios.replaceChildren(...servicios.textContent.split(' ').flatMap(texto => {
       const s = document.createElement('span');
-      s.style.setProperty('--i', i);
-      s.textContent = (i ? '/ ' : '') + texto;
-      return i ? [' ', s] : [s];
+      const dura = 40 + texto.length * 18; // las palabras largas tardan más en escribirse
+      s.style.setProperty('--dura', dura + 'ms');
+      s.style.setProperty('--inicio', inicio + 'ms');
+      inicio += dura + 25;
+      s.textContent = texto;
+      return [s, ' '];
     }));
   };
   const ponerIdioma = nuevo => {
@@ -68,10 +71,14 @@
       e.target.classList.add('visto');
       vista.unobserve(e.target);
       // Se limpian las clases para no retrasar los estados hover
-      if (e.target !== servicios) setTimeout(() => e.target.classList.remove('revelar', 'visto'), 1600);
+      setTimeout(() => e.target.classList.remove('revelar', 'visto'), 1600);
     }
   }, { threshold: 0.1 });
-  document.querySelectorAll('.revelar').forEach(el => vista.observe(el));
+  document.querySelectorAll('.revelar').forEach(el => { if (el !== servicios) vista.observe(el); });
+  // La escritura espera a que la lista se vea casi entera
+  if (servicios) new IntersectionObserver(([e], o) => {
+    if (e.isIntersecting) { servicios.classList.add('visto'); o.disconnect(); }
+  }, { threshold: 0.6 }).observe(servicios);
 
   // Filtros de proyectos: el filtro activo queda en la dirección (proyectos.html#web)
   const botonesFiltro = [...document.querySelectorAll('[data-filtro]')];
