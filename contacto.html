@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#f5f5f5">
 <link rel="icon" href="assets/img/flor.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=05b163dc">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="styles.css?v=7d36af21">
+<script>{ const d = document.documentElement, l = k => { try { return localStorage.getItem(k); } catch { return null; } }; d.classList.add('js'); const t = l('tema'); d.dataset.tema = t === 'oscuro' || (t !== 'claro' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'oscuro' : 'claro'; if (['grande', 'enorme'].includes(l('texto'))) d.dataset.texto = l('texto'); d.classList.toggle('calma', l('calma') === 'si'); }</script>
 </head>
 <body>
 <a class="saltar" href="#contenido" data-en="Skip to content" data-ca="Saltar al contingut">Saltar al contenido</a>
@@ -59,7 +59,18 @@
   </section>
 
 </main>
-<script src="script.js?v=8b307c58"></script>
+<div class="acceso">
+  <div class="acceso-panel" id="acceso-panel" role="dialog" aria-labelledby="acceso-t" hidden>
+    <h2 id="acceso-t" data-en="Accessibility" data-ca="Accessibilitat">Accesibilidad</h2>
+    <fieldset><legend data-en="Appearance" data-ca="Aparença">Apariencia</legend><div class="segmentos"><label class="chip"><input type="radio" name="tema" value="auto" checked><span data-en="Automatic" data-ca="Automàtica">Automática</span></label><label class="chip"><input type="radio" name="tema" value="claro"><span data-en="Light" data-ca="Clara">Clara</span></label><label class="chip"><input type="radio" name="tema" value="oscuro"><span data-en="Dark" data-ca="Fosca">Oscura</span></label></div></fieldset>
+    <fieldset><legend data-en="Text size" data-ca="Mida del text">Tamaño del texto</legend><div class="segmentos"><label class="chip"><input type="radio" name="texto" value="normal" checked><span data-en="Normal" data-ca="Normal">Normal</span></label><label class="chip"><input type="radio" name="texto" value="grande"><span data-en="Large" data-ca="Gran">Grande</span></label><label class="chip"><input type="radio" name="texto" value="enorme"><span data-en="Very large" data-ca="Molt gran">Muy grande</span></label></div></fieldset>
+    <label class="interruptor"><span data-en="Reduce motion" data-ca="Reduir animacions">Reducir animaciones</span><input type="checkbox" role="switch" name="calma"></label>
+    <button class="restablecer" type="button"><span data-en="Reset" data-ca="Restablir">Restablecer</span></button>
+  </div>
+  <button class="acceso-boton" type="button" aria-expanded="false" aria-controls="acceso-panel" aria-label="Opciones de accesibilidad" data-en-aria-label="Accessibility options" data-ca-aria-label="Opcions d’accessibilitat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.4" r="1.9"/><path d="M4.5 9c5 1.6 10 1.6 15 0M12 10.2v4.6M8.6 21l3.4-6.2 3.4 6.2"/></svg></button>
+</div>
+<script src="script.js?v=db4d8464"></script>
+<script src="accesibilidad.js?v=493a3a84"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a7e15aa898a54c9592fdc61e0f3ca926"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

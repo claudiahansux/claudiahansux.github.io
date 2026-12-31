@@ -114,7 +114,7 @@
   const alScroll = () => {
     pendiente = false;
     nav.classList.toggle('flotando', scrollY > 30);
-    if (calma.matches) return;
+    if (calma.matches || document.documentElement.classList.contains('calma')) return;
     for (const p of petalos) {
       const r = p.ownerSVGElement.getBoundingClientRect();
       const d = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
