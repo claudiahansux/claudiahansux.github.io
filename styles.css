@@ -573,3 +573,15 @@ main { display: grid; gap: var(--hueco); padding-block: var(--hueco) 52px; }
 .nodos rect { fill: var(--caja); stroke: var(--tinta); stroke-width: 2; }
 @media (max-width: 1100px) { .oficio { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 700px) { .grafico { grid-template-columns: minmax(0, 1fr); } .vector { width: min(76%, 280px); margin-inline: auto; } }
+
+/* ---------- Tres idiomas ---------- */
+.nav nav a { white-space: nowrap; }
+.nav nav, .idioma { position: relative; z-index: 1; }
+.menu-flor { z-index: 0; }
+@media (min-width: 701px) and (max-width: 860px) {
+  .nav { padding-inline: 20px; }
+  .logo { width: 170px; }
+  .nav nav { gap: 15px; } .nav nav a { font-size: 17px; }
+  .menu-interior { gap: 14px; }
+  .idioma { font-size: 16px; } .idioma button { min-width: 28px; padding: 0 4px; }
+}

@@ -4,6 +4,7 @@
   const demo = document.getElementById('demo');
   const T = {
     es: { hola: 'Bienvenido de nuevo', sub: 'Sigue tu progreso donde lo dejaste.', correo: 'Correo electrónico', clave: 'Contraseña', ejCorreo: 'nombre@correo.com', ejClave: 'Escribe tu contraseña', ver: 'Ver', ocultar: 'Ocultar', entrar: 'Iniciar sesión', entrando: 'Entrando…', generico: 'Se ha producido un error. Inténtalo de nuevo.', malCorreo: 'Ese correo no parece válido: falta la @ o el dominio', malClave: 'Contraseña no válida', faltaClave: 'A la contraseña le falta: ', revisa: n => n.length > 1 ? 'Revisa 2 campos: ' + n.join(' y ') : 'Revisa 1 campo: ' + n[0], reglas: ['Mínimo 8 caracteres', '1 número', '1 carácter especial'], titulo: 'Requisitos de la contraseña', tarde: 'Requisitos (mostrados solo ahora)', saludo: 'Hola, Andrea', meta: 'Meta diaria', pct: '72 %', pasos: '7.240', de: '/ 10.000 pasos', cal: 'Calorías', racha: 'Racha', dias: '12 días', otra: 'Volver a probar' },
+    ca: { hola: 'Hola de nou', sub: 'Continua el teu progrés on el vas deixar.', correo: 'Correu electrònic', clave: 'Contrasenya', ejCorreo: 'nom@correu.com', ejClave: 'Escriu la teva contrasenya', ver: 'Veure', ocultar: 'Amagar', entrar: 'Iniciar sessió', entrando: 'Entrant…', generico: 'S’ha produït un error. Torna-ho a provar.', malCorreo: 'Aquest correu no sembla vàlid: falta l’@ o el domini', malClave: 'Contrasenya no vàlida', faltaClave: 'A la contrasenya li falta: ', revisa: n => n.length > 1 ? 'Revisa 2 camps: ' + n.join(' i ') : 'Revisa 1 camp: ' + n[0], reglas: ['Mínim 8 caràcters', '1 número', '1 caràcter especial'], titulo: 'Requisits de la contrasenya', tarde: 'Requisits (mostrats només ara)', saludo: 'Hola, Andrea', meta: 'Meta diària', pct: '72 %', pasos: '7.240', de: '/ 10.000 passos', cal: 'Calories', racha: 'Ratxa', dias: '12 dies', otra: 'Tornar a provar' },
     en: { hola: 'Welcome back', sub: 'Pick up your progress where you left off.', correo: 'Email', clave: 'Password', ejCorreo: 'name@email.com', ejClave: 'Type your password', ver: 'Show', ocultar: 'Hide', entrar: 'Log in', entrando: 'Logging in…', generico: 'An error has occurred. Please try again.', malCorreo: 'That email doesn’t look right: the @ or the domain is missing', malClave: 'Invalid password', faltaClave: 'Your password still needs: ', revisa: n => n.length > 1 ? 'Check 2 fields: ' + n.join(' and ') : 'Check 1 field: ' + n[0], reglas: ['At least 8 characters', '1 number', '1 special character'], titulo: 'Password requirements', tarde: 'Requirements (only shown now)', saludo: 'Hi, Andrea', meta: 'Daily goal', pct: '72%', pasos: '7,240', de: '/ 10,000 steps', cal: 'Calories', racha: 'Streak', dias: '12 days', otra: 'Try again' }
   };
   const s = { version: 'despues', correo: '', clave: '', ver: false, enviado: false, estado: 'form' };
@@ -30,7 +31,7 @@
   };
 
   const pintar = foco => {
-    const t = T[document.documentElement.lang === 'en' ? 'en' : 'es'];
+    const t = T[document.documentElement.lang] || T.es;
     const nuevo = s.version === 'despues';
     demo.replaceChildren();
 

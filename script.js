@@ -3,11 +3,11 @@
   const nav = document.querySelector('.nav');
   const petalos = [...document.querySelectorAll('.petalos')];
 
-  // Idioma: el español está en el HTML y el inglés en los atributos data-en
+  // Idioma: el español está en el HTML, el inglés en los atributos data-en y el catalán en data-ca
   const servicios = document.querySelector('.servicios');
-  const textos = [...document.querySelectorAll('[data-en]')].map(el => ({ el, es: el.innerHTML, en: el.dataset.en }));
-  const etiquetas = [...document.querySelectorAll('[data-en-aria-label]')].map(el => ({ el, es: el.getAttribute('aria-label'), en: el.dataset.enAriaLabel }));
-  const imagenes = [...document.querySelectorAll('[data-en-alt]')].map(el => ({ el, es: el.alt, en: el.dataset.enAlt }));
+  const textos = [...document.querySelectorAll('[data-en]')].map(el => ({ el, es: el.innerHTML, en: el.dataset.en, ca: el.dataset.ca }));
+  const etiquetas = [...document.querySelectorAll('[data-en-aria-label]')].map(el => ({ el, es: el.getAttribute('aria-label'), en: el.dataset.enAriaLabel, ca: el.dataset.caAriaLabel }));
+  const imagenes = [...document.querySelectorAll('[data-en-alt]')].map(el => ({ el, es: el.alt, en: el.dataset.enAlt, ca: el.dataset.caAlt }));
   const botonesIdioma = [...document.querySelectorAll('[data-idioma]')];
   let idioma = 'es';
 
@@ -28,15 +28,15 @@
   const ponerIdioma = nuevo => {
     idioma = nuevo;
     document.documentElement.lang = nuevo;
-    for (const t of textos) t.el.innerHTML = t[nuevo];
-    for (const t of etiquetas) t.el.setAttribute('aria-label', t[nuevo]);
-    for (const t of imagenes) t.el.alt = t[nuevo];
+    for (const t of textos) t.el.innerHTML = t[nuevo] ?? t.es;
+    for (const t of etiquetas) t.el.setAttribute('aria-label', t[nuevo] ?? t.es);
+    for (const t of imagenes) t.el.alt = t[nuevo] ?? t.es;
     for (const b of botonesIdioma) b.setAttribute('aria-pressed', b.dataset.idioma === nuevo);
     separarServicios();
   };
   let guardado = 'es';
   try { guardado = localStorage.getItem('idioma') || 'es'; } catch { /* sin almacenamiento */ }
-  ponerIdioma(guardado === 'en' ? 'en' : 'es');
+  ponerIdioma(['ca', 'en'].includes(guardado) ? guardado : 'es');
   for (const b of botonesIdioma) b.addEventListener('click', () => {
     ponerIdioma(b.dataset.idioma);
     try { localStorage.setItem('idioma', idioma); } catch { /* sin almacenamiento */ }
@@ -97,7 +97,7 @@
         li.classList.add('entra');
       }
       for (const b of botonesFiltro) b.setAttribute('aria-pressed', b.dataset.filtro === tipo);
-      recuento.textContent = idioma === 'en' ? `${n} project${n === 1 ? '' : 's'}` : `${n} proyecto${n === 1 ? '' : 's'}`;
+      recuento.textContent = `${n} ` + { es: ['proyecto', 'proyectos'], ca: ['projecte', 'projectes'], en: ['project', 'projects'] }[idioma][n === 1 ? 0 : 1];
     };
     const desdeDireccion = () => botonesFiltro.find(b => b.dataset.filtro === location.hash.slice(1))?.dataset.filtro;
     for (const b of botonesFiltro) b.addEventListener('click', () => {
@@ -132,7 +132,7 @@
   document.getElementById('correo')?.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText('claudiahans12@gmail.com');
-      aviso.textContent = idioma === 'en' ? 'Email copied.' : 'Correo copiado.';
+      aviso.textContent = { es: 'Correo copiado.', ca: 'Correu copiat.', en: 'Email copied.' }[idioma];
       clearTimeout(reloj);
       reloj = setTimeout(() => { aviso.textContent = ''; }, 3000);
     } catch { /* sin permiso para copiar: el enlace sigue funcionando */ }
