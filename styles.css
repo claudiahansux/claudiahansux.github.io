@@ -691,7 +691,7 @@ html[data-texto] .tareas th, html[data-texto] .tareas td { overflow-wrap: anywhe
 .pie-final { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-top: clamp(30px, 3.6vw, 48px); padding-top: 18px; border-top: 1px solid var(--raya); color: var(--gris); font-size: calc(16px * var(--t)); }
 .pie a:focus-visible { outline-color: var(--tinta); }
 @media (hover: hover) { .pie-columnas a:hover { text-decoration-color: currentColor; } }
-@media (max-width: 960px) { .pie-columnas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1160px) { .pie-columnas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .pie-columnas { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pie-columnas a { min-height: 40px; } .pie-flor { width: 320px; right: -110px; } .pie-final { padding-right: 44px; } }
 
 /* Preguntas frecuentes */
