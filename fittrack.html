@@ -1,36 +1,52 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-rutas>
 <head>
 <meta charset="utf-8">
+<script>{ let i = null; try { i = localStorage.getItem('idioma'); } catch { /* sin almacenamiento */ } i ??= /^ca\b/i.test(navigator.language || '') ? 'ca' : 'es'; if (i === 'ca' || i === 'en') location.replace('/' + i + '/' + location.pathname.replace(/^\//, '').replace(/\.html$/, '').replace(/^index$/, '') + location.search + location.hash); }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-en="FitTrack, Clàudia Hans" data-ca="FitTrack, Clàudia Hans">FitTrack, Clàudia Hans</title>
-<meta name="claude:search" content="Portfolio de Clàudia Hans, diseñadora de experiencia de usuario, en catalán, español e inglés. Caso de estudio de FitTrack: rediseño del inicio de sesión de una app deportiva, con una demo del antes y el después. Tarjetas blancas redondeadas sobre gris claro, con flores azul pálido.">
-<meta name="description" content="Clàudia Hans, diseñadora de experiencia de usuario en Barcelona. Caso de estudio de FitTrack: rediseño del inicio de sesión de una app deportiva, con una demo del antes y el después.">
+<title>FitTrack: caso de estudio UX de un login | Clàudia Hans</title>
+<meta name="description" content="Rediseño del inicio de sesión de una app deportiva, con una demo interactiva del antes y el después.">
+<link rel="canonical" href="https://claudiahans.site/fittrack">
+<link rel="alternate" hreflang="es" href="https://claudiahans.site/fittrack">
+<link rel="alternate" hreflang="ca" href="https://claudiahans.site/ca/fittrack">
+<link rel="alternate" hreflang="en" href="https://claudiahans.site/en/fittrack">
+<link rel="alternate" hreflang="x-default" href="https://claudiahans.site/fittrack">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clàudia Hans">
+<meta property="og:title" content="FitTrack: caso de estudio UX de un login | Clàudia Hans">
+<meta property="og:description" content="Rediseño del inicio de sesión de una app deportiva, con una demo interactiva del antes y el después.">
+<meta property="og:url" content="https://claudiahans.site/fittrack">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://claudiahans.site/assets/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f5f5f5">
-<link rel="icon" href="assets/img/flor.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=7d36af21">
+<link rel="icon" href="/assets/img/flor.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=1e928bd4">
 <script>{ const d = document.documentElement, l = k => { try { return localStorage.getItem(k); } catch { return null; } }; d.classList.add('js'); const t = l('tema'); d.dataset.tema = t === 'oscuro' || (t !== 'claro' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'oscuro' : 'claro'; if (['grande', 'enorme'].includes(l('texto'))) d.dataset.texto = l('texto'); d.classList.toggle('calma', l('calma') === 'si'); }</script>
 </head>
 <body>
-<a class="saltar" href="#contenido" data-en="Skip to content" data-ca="Saltar al contingut">Saltar al contenido</a>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 
 <header class="nav">
-  <a class="logo" href="/" aria-label="Clàudia Hans, inicio" data-en-aria-label="Clàudia Hans, home" data-ca-aria-label="Clàudia Hans, inici">
-    <img src="assets/img/logo-texto.png" width="1240" height="286" alt="">
+  <a class="logo" href="/" aria-label="Clàudia Hans, inicio">
+    <img src="/assets/img/logo-texto.png" width="1240" height="286" alt="">
     <svg viewBox="0 0 393 422" aria-hidden="true"><path d="M392.24 223.87C388.46 253.78 367.57 271.35 337.4 271.13C329.82 271.08 323.01 270.46 315.15 269.1C331.27 291.11 345.01 316.27 345.49 343.61C346.42 395.12 294.99 427.08 247.11 421.34C216.97 417.73 197.96 397.47 199.11 366.36C199.56 354.12 203.25 343.71 206.62 331.19C195.77 345.84 183.04 356.04 167.19 363.52C138.11 377.26 110.27 386.47 77.75 383.3C62.79 381.83 49.14 376.46 37.85 367.15C10.28 344.38 8.32 304.58 32.59 278.39C42.99 267.18 56.5 260.12 71.51 255.75C85.87 251.58 99.98 251.24 115.89 251.05C105.95 246.84 96.86 243.31 87.69 237.85C66.36 225.15 46.98 210.12 30.26 191.8C14.66 174.69 -3.29 149.39 0.52 126.24C3.16 110.13 16.06 97.97 31.64 94.05C42.18 91.38 52.31 91.69 63.02 92.29C82.7 93.39 100.53 98.89 117.53 108.95C136.74 120.33 153.31 134.27 169.19 149.85C173.21 153.79 176.68 157.79 181.43 161.07C159.8 130.46 137.55 92.8 140.49 55.43C142.32 32.04 155.36 12.4 177.47 4.29C197.65 -3.1 219.51 -0.75 238.36 9.85C256.45 20.02 269.46 36.29 277.08 55.6C289.1 86.11 287.31 121.05 280.07 154.18C289.4 145.62 297.79 138.09 308.92 133.29C333.7 122.6 357.29 131.37 373.06 152.46C388.34 172.92 395.45 198.46 392.24 223.87Z"/></svg>
   </a>
-  <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú" data-en-aria-label="Menu" data-ca-aria-label="Menú"><span></span><span></span></button>
+  <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><span></span><span></span></button>
   <div class="menu" id="menu"><div class="menu-interior">
-  <nav aria-label="Principal" data-en-aria-label="Main" data-ca-aria-label="Principal">
-    <a href="proyectos" aria-current="true" data-en="Projects" data-ca="Projectes">Proyectos</a>
-    <a href="crearmiweb" data-en="Get a website" data-ca="Crear el meu web">Crear mi web</a>
-    <a href="contacto" data-en="Contact" data-ca="Contacte">Contacto</a>
+  <nav aria-label="Principal">
+    <a href="proyectos" aria-current="true">Proyectos</a>
+    <a href="sobremi">Sobre mí</a>
+    <a href="crearmiweb">Crear mi web</a>
+    <a href="contacto">Contacto</a>
   </nav>
-  <div class="idioma" role="group" aria-label="Idioma" data-en-aria-label="Language" data-ca-aria-label="Idioma">
-    <button type="button" data-idioma="ca" lang="ca" aria-label="CA, català" aria-pressed="false">CA</button><span aria-hidden="true">/</span>
-    <button type="button" data-idioma="es" lang="es" aria-label="ES, español" aria-pressed="true">ES</button><span aria-hidden="true">/</span>
-    <button type="button" data-idioma="en" lang="en" aria-label="EN, English" aria-pressed="false">EN</button>
+  <div class="idioma" role="group" aria-label="Idioma">
+    <a href="/ca/fittrack" data-idioma="ca" lang="ca" hreflang="ca" aria-label="CA, català">CA</a><span aria-hidden="true">/</span>
+    <a href="/fittrack" data-idioma="es" lang="es" hreflang="es" aria-label="ES, español" aria-current="true">ES</a><span aria-hidden="true">/</span>
+    <a href="/en/fittrack" data-idioma="en" lang="en" hreflang="en" aria-label="EN, English">EN</a>
   </div>
   <svg class="menu-flor" viewBox="0 0 393 422" aria-hidden="true"><path d="M392.24 223.87C388.46 253.78 367.57 271.35 337.4 271.13C329.82 271.08 323.01 270.46 315.15 269.1C331.27 291.11 345.01 316.27 345.49 343.61C346.42 395.12 294.99 427.08 247.11 421.34C216.97 417.73 197.96 397.47 199.11 366.36C199.56 354.12 203.25 343.71 206.62 331.19C195.77 345.84 183.04 356.04 167.19 363.52C138.11 377.26 110.27 386.47 77.75 383.3C62.79 381.83 49.14 376.46 37.85 367.15C10.28 344.38 8.32 304.58 32.59 278.39C42.99 267.18 56.5 260.12 71.51 255.75C85.87 251.58 99.98 251.24 115.89 251.05C105.95 246.84 96.86 243.31 87.69 237.85C66.36 225.15 46.98 210.12 30.26 191.8C14.66 174.69 -3.29 149.39 0.52 126.24C3.16 110.13 16.06 97.97 31.64 94.05C42.18 91.38 52.31 91.69 63.02 92.29C82.7 93.39 100.53 98.89 117.53 108.95C136.74 120.33 153.31 134.27 169.19 149.85C173.21 153.79 176.68 157.79 181.43 161.07C159.8 130.46 137.55 92.8 140.49 55.43C142.32 32.04 155.36 12.4 177.47 4.29C197.65 -3.1 219.51 -0.75 238.36 9.85C256.45 20.02 269.46 36.29 277.08 55.6C289.1 86.11 287.31 121.05 280.07 154.18C289.4 145.62 297.79 138.09 308.92 133.29C333.7 122.6 357.29 131.37 373.06 152.46C388.34 172.92 395.45 198.46 392.24 223.87Z"/></svg>
   </div></div>
@@ -39,155 +55,167 @@
 <main id="contenido" class="caso fittrack">
   <section class="caja caso-hero">
     <div>
-      <a class="volver" href="proyectos" data-en="← Projects" data-ca="← Projectes">← Proyectos</a>
+      <a class="volver" href="proyectos">← Proyectos</a>
       <p class="cliente">FitTrack</p>
-      <h1 data-en="A login that warns you before it&nbsp;fails" data-ca="Un login que avisa abans de&nbsp;fallar">Un login que avisa antes de&nbsp;fallar</h1>
-      <p class="intro" data-en="An experience where people know what’s being asked before they type, not after they fail." data-ca="Una experiència en què l’usuari sap què se li demana abans d’escriure, no després de fallar.">Una experiencia donde el usuario sabe qué se le pide antes de escribir, no después de fallar.</p>
+      <h1>Un login que avisa antes de&nbsp;fallar</h1>
+      <p class="intro">Una experiencia donde el usuario sabe qué se le pide antes de escribir, no después de fallar.</p>
     </div>
     <dl class="ficha">
-      <div><dt data-en="Project" data-ca="Projecte">Proyecto</dt><dd data-en="UX case study: improving a login form" data-ca="Case study d’UX: millora d’un formulari d’accés">Case study de UX: mejora de un formulario de acceso</dd></div>
-      <div><dt data-en="Product" data-ca="Producte">Producto</dt><dd data-en="FitTrack, a mobile fitness app" data-ca="FitTrack, app mòbil d’activitat esportiva">FitTrack, app móvil de actividad deportiva</dd></div>
-      <div><dt data-en="Approach" data-ca="Enfocament">Enfoque</dt><dd data-en="Usability error review and redesign" data-ca="Revisió d’errors d’usabilitat i redisseny">Revisión de errores de usabilidad y rediseño</dd></div>
-      <div><dt data-en="Deliverable" data-ca="Lliurament">Entrega</dt><dd data-en="Interactive prototype showing before and after" data-ca="Prototip interactiu amb l’abans i el després">Prototipo interactivo con el antes y el después</dd></div>
+      <div><dt>Proyecto</dt><dd>Case study de UX: mejora de un formulario de acceso</dd></div>
+      <div><dt>Producto</dt><dd>FitTrack, app móvil de actividad deportiva</dd></div>
+      <div><dt>Enfoque</dt><dd>Revisión de errores de usabilidad y rediseño</dd></div>
+      <div><dt>Entrega</dt><dd>Prototipo interactivo con el antes y el después</dd></div>
     </dl>
   </section>
 
-  <figure class="caja foto-caja"><img src="assets/img/fittrack/correr-2000.webp" srcset="assets/img/fittrack/correr-1000.webp 1000w, assets/img/fittrack/correr-2000.webp 2000w" sizes="(max-width: 1440px) 93vw, 1340px" width="2000" height="1125" alt="Una chica corre junto al mar mientras mira el móvil" data-en-alt="A woman runs by the sea while looking at her phone" data-ca-alt="Una noia corre vora el mar mentre mira el mòbil"></figure>
+  <figure class="caja foto-caja"><img src="/assets/img/fittrack/correr-2000.webp" srcset="/assets/img/fittrack/correr-1000.webp 1000w, /assets/img/fittrack/correr-2000.webp 2000w" sizes="(max-width: 1440px) 93vw, 1340px" width="2000" height="1125" alt="Una chica corre junto al mar mientras mira el móvil"></figure>
 
   <section class="caja">
     <div class="cab" data-r>
-      <div><p class="fase" data-en="The challenge" data-ca="El repte">El reto</p><h2 data-en="Two fields, three ways to get it wrong" data-ca="Dos camps, tres maneres d’equivocar-se">Dos campos, tres maneras de equivocarse</h2></div>
-      <p data-en="Getting into a fitness app should be the easy part. But this form went silent at the three moments when a hint was needed." data-ca="Entrar en una app esportiva hauria de ser la part fàcil. Però aquest formulari callava just en els tres moments en què calia una pista.">Entrar en una app deportiva debería ser lo fácil. Pero este formulario se callaba justo en los tres momentos en los que hacía falta una pista.</p>
+      <div><p class="fase">El reto</p><h2>Dos campos, tres maneras de equivocarse</h2></div>
+      <p>Entrar en una app deportiva debería ser lo fácil. Pero este formulario se callaba justo en los tres momentos en los que hacía falta una pista.</p>
     </div>
     <ul class="tres linea roja" data-r>
-        <li><p class="rojo" data-en="While typing" data-ca="En escriure">Al escribir</p><h3 data-en="The label disappears" data-ca="L’etiqueta desapareix">La etiqueta desaparece</h3><p data-en="The field’s name vanishes with the first letter." data-ca="Amb la primera lletra s’esborra el nom del camp.">Con la primera letra se borra el nombre del campo.</p></li>
-        <li><p class="rojo" data-en="On submit" data-ca="En enviar">Al enviar</p><h3 data-en="The message doesn’t say what’s wrong" data-ca="L’avís no diu què falla">El aviso no dice qué falla</h3><p data-en="A single generic message, far from the fields." data-ca="Un únic missatge genèric, lluny dels camps.">Un único mensaje genérico, lejos de los campos.</p></li>
-        <li><p class="rojo" data-en="After failing" data-ca="Després de fallar">Después de fallar</p><h3 data-en="The rules arrive late" data-ca="Les regles arriben tard">Las reglas llegan tarde</h3><p data-en="Password requirements only show once it’s already an error." data-ca="Els requisits de la contrasenya s’ensenyen quan ja és un error.">Los requisitos de la contraseña se enseñan cuando ya es un error.</p></li>
+        <li><p class="rojo">Al escribir</p><h3>La etiqueta desaparece</h3><p>Con la primera letra se borra el nombre del campo.</p></li>
+        <li><p class="rojo">Al enviar</p><h3>El aviso no dice qué falla</h3><p>Un único mensaje genérico, lejos de los campos.</p></li>
+        <li><p class="rojo">Después de fallar</p><h3>Las reglas llegan tarde</h3><p>Los requisitos de la contraseña se enseñan cuando ya es un error.</p></li>
       </ul>
   </section>
 
   <section class="caja oscura">
     <div class="cab" data-r>
-      <div><p class="fase" data-en="The idea" data-ca="La idea">La idea</p><h2 data-en="Prevent the error instead of reporting it" data-ca="Prevenir l’error en lloc de comunicar-lo">Prevenir el error en lugar de comunicarlo</h2></div>
-      <p data-en="That was the idea behind the redesign. I turned it into three criteria, one for each flaw." data-ca="Aquesta va ser la idea que va guiar el redisseny. La vaig convertir en tres criteris, un per a cada error.">Esa fue la idea que guio el rediseño. La convertí en tres criterios, uno para cada fallo.</p>
+      <div><p class="fase">La idea</p><h2>Prevenir el error en lugar de comunicarlo</h2></div>
+      <p>Esa fue la idea que guio el rediseño. La convertí en tres criterios, uno para cada fallo.</p>
     </div>
     <ul class="tres linea" data-r>
-        <li><h3 data-en="Always name it" data-ca="Anomenar sempre">Nombrar siempre</h3><p data-en="Every field says what it is, even when filled in." data-ca="Cada camp diu què és, també quan està ple.">Cada campo dice qué es, también cuando está lleno.</p></li>
-        <li><h3 data-en="Point to the exact spot" data-ca="Assenyalar el punt exacte">Señalar el punto exacto</h3><p data-en="The error says which field failed and why, right there." data-ca="L’error diu quin camp falla, per què, i ho diu allà mateix.">El error dice qué campo falla, por qué, y lo dice allí mismo.</p></li>
-        <li><h3 data-en="Show the rules first" data-ca="Ensenyar les regles abans">Enseñar las reglas antes</h3><p data-en="Requirements are visible before the first letter is typed." data-ca="El que s’exigeix es veu abans d’escriure la primera lletra.">Lo que se exige se ve antes de escribir la primera letra.</p></li>
+        <li><h3>Nombrar siempre</h3><p>Cada campo dice qué es, también cuando está lleno.</p></li>
+        <li><h3>Señalar el punto exacto</h3><p>El error dice qué campo falla, por qué, y lo dice allí mismo.</p></li>
+        <li><h3>Enseñar las reglas antes</h3><p>Lo que se exige se ve antes de escribir la primera letra.</p></li>
       </ul>
   </section>
 
   <section class="caja error">
     <div data-r>
-      <p class="fase" data-en="Error 1: while typing" data-ca="Error 1: en escriure">Error 1: al escribir</p>
-      <h2 data-en="The label that erases itself" data-ca="L’etiqueta que s’esborra sola">La etiqueta que se borra sola</h2>
-      <div class="motivo mal"><h3 data-en="Why it matters" data-ca="Per què importa">Por qué importa</h3><p data-en="The placeholder acted as the label. Once people start typing, they lose the reference and can’t check their details before submitting." data-ca="El placeholder feia d’etiqueta. En començar a escriure, la persona perd la referència i no pot revisar les seves dades abans d’enviar.">El placeholder hacía de etiqueta. Al empezar a escribir, la persona pierde la referencia y no puede revisar sus datos antes de enviar.</p></div>
-      <div class="motivo bien"><h3 data-en="What I changed" data-ca="Què vaig canviar">Qué cambié</h3><p data-en="The label stays fixed above the field. The placeholder is now just a format example." data-ca="L’etiqueta queda fixa a sobre del camp. El placeholder passa a ser només un exemple de format.">La etiqueta queda fija encima del campo. El placeholder pasa a ser solo un ejemplo de formato.</p></div>
-      <div class="contraste"><div><b class="rojo" data-en="3.4:1" data-ca="3,4:1">3,4:1</b><span data-en="placeholder contrast" data-ca="contrast del placeholder">contraste del placeholder</span></div><div><b class="verde" data-en="5.8:1" data-ca="5,8:1">5,8:1</b><span data-en="fixed label contrast" data-ca="contrast de l’etiqueta fixa">contraste de la etiqueta fija</span></div></div>
-      <p data-en="The accessible minimum for text is 4.5:1 (WCAG AA)." data-ca="El mínim accessible per a text és 4,5:1 (WCAG AA).">El mínimo accesible para texto es 4,5:1 (WCAG AA).</p>
+      <p class="fase">Error 1: al escribir</p>
+      <h2>La etiqueta que se borra sola</h2>
+      <div class="motivo mal"><h3>Por qué importa</h3><p>El placeholder hacía de etiqueta. Al empezar a escribir, la persona pierde la referencia y no puede revisar sus datos antes de enviar.</p></div>
+      <div class="motivo bien"><h3>Qué cambié</h3><p>La etiqueta queda fija encima del campo. El placeholder pasa a ser solo un ejemplo de formato.</p></div>
+      <div class="contraste"><div><b class="rojo">3,4:1</b><span>contraste del placeholder</span></div><div><b class="verde">5,8:1</b><span>contraste de la etiqueta fija</span></div></div>
+      <p>El mínimo accesible para texto es 4,5:1 (WCAG AA).</p>
     </div>
     <div class="duo" data-r>
-      <figure><figcaption class="nota mal" data-en="Before" data-ca="Abans">Antes</figcaption><img src="assets/img/fittrack/error-1-antes.webp" width="415" height="846" loading="lazy" alt="Formulario sin etiquetas sobre los campos" data-en-alt="Form with no labels above the fields" data-ca-alt="Formulari sense etiquetes sobre els camps"></figure>
-      <figure><figcaption class="nota bien" data-en="After" data-ca="Després">Después</figcaption><img src="assets/img/fittrack/error-1-despues.webp" width="415" height="846" loading="lazy" alt="Formulario con las etiquetas Correo electrónico y Contraseña fijas" data-en-alt="Form with fixed Email and Password labels" data-ca-alt="Formulari amb les etiquetes Correu electrònic i Contrasenya fixes"></figure>
+      <figure><figcaption class="nota mal">Antes</figcaption><img src="/assets/img/fittrack/error-1-antes.webp" width="415" height="846" loading="lazy" alt="Formulario sin etiquetas sobre los campos"></figure>
+      <figure><figcaption class="nota bien">Después</figcaption><img src="/assets/img/fittrack/error-1-despues.webp" width="415" height="846" loading="lazy" alt="Formulario con las etiquetas Correo electrónico y Contraseña fijas"></figure>
     </div>
   </section>
 
   <section class="caja error">
     <div data-r>
-      <p class="fase" data-en="Error 2: on submit" data-ca="Error 2: en enviar">Error 2: al enviar</p>
-      <h2 data-en="An error that explains nothing" data-ca="Un error que no explica res">Un error que no explica nada</h2>
-      <div class="motivo mal"><h3 data-en="Why it matters" data-ca="Per què importa">Por qué importa</h3><p data-en="“An error has occurred” isn’t information. Was it the email, the password or the server? You have to guess." data-ca="«S’ha produït un error» no és informació. Ha estat el correu, la contrasenya o el servidor? Toca provar a cegues.">«Se ha producido un error» no es información. ¿Ha sido el correo, la contraseña o el servidor? Toca probar a ciegas.</p></div>
-      <div class="motivo bien"><h3 data-en="What I changed" data-ca="Què vaig canviar">Qué cambié</h3><p data-en="The message sums up how many fields failed and which ones. Each field repeats its error alongside, with the specific rule, so everything can be fixed at once." data-ca="L’avís resumeix quants camps fallen i quins. Cada camp repeteix el seu error al costat, amb la regla concreta, per corregir-ho tot d’una vegada.">El aviso resume cuántos campos fallan y cuáles. Cada campo repite su error al lado, con la regla concreta, para corregirlo todo de una vez.</p></div>
+      <p class="fase">Error 2: al enviar</p>
+      <h2>Un error que no explica nada</h2>
+      <div class="motivo mal"><h3>Por qué importa</h3><p>«Se ha producido un error» no es información. ¿Ha sido el correo, la contraseña o el servidor? Toca probar a ciegas.</p></div>
+      <div class="motivo bien"><h3>Qué cambié</h3><p>El aviso resume cuántos campos fallan y cuáles. Cada campo repite su error al lado, con la regla concreta, para corregirlo todo de una vez.</p></div>
     </div>
     <div class="duo" data-r>
-      <figure><figcaption class="nota mal" data-en="Before" data-ca="Abans">Antes</figcaption><img src="assets/img/fittrack/error-2-antes.webp" width="415" height="846" loading="lazy" alt="Aviso genérico: Se ha producido un error" data-en-alt="Generic message: an error has occurred" data-ca-alt="Avís genèric: S’ha produït un error"></figure>
-      <figure><figcaption class="nota bien" data-en="After" data-ca="Després">Después</figcaption><img src="assets/img/fittrack/error-2-despues.webp" width="415" height="846" loading="lazy" alt="Aviso que nombra los dos campos y un error concreto bajo cada uno" data-en-alt="Message naming both fields, with a specific error under each" data-ca-alt="Avís que anomena els dos camps i un error concret sota de cadascun"></figure>
+      <figure><figcaption class="nota mal">Antes</figcaption><img src="/assets/img/fittrack/error-2-antes.webp" width="415" height="846" loading="lazy" alt="Aviso genérico: Se ha producido un error"></figure>
+      <figure><figcaption class="nota bien">Después</figcaption><img src="/assets/img/fittrack/error-2-despues.webp" width="415" height="846" loading="lazy" alt="Aviso que nombra los dos campos y un error concreto bajo cada uno"></figure>
     </div>
   </section>
 
   <section class="caja error">
     <div data-r>
-      <p class="fase" data-en="Error 3: after failing" data-ca="Error 3: després de fallar">Error 3: después de fallar</p>
-      <h2 data-en="The rules that arrive late" data-ca="Les regles que arriben tard">Las reglas que llegan tarde</h2>
-      <div class="motivo mal"><h3 data-en="Why it matters" data-ca="Per què importa">Por qué importa</h3><p data-en="People typed blind, behind the dots, and only on failing did they find out they needed eight characters, a number and a symbol." data-ca="S’escrivia a cegues, darrere dels punts, i només en fallar es descobria que calien vuit caràcters, un número i un símbol.">Se escribía a ciegas, tras los puntos, y solo al fallar se descubría que hacían falta ocho caracteres, un número y un símbolo.</p></div>
-      <div class="motivo bien"><h3 data-en="What I changed" data-ca="Què vaig canviar">Qué cambié</h3><p data-en="Requirements are visible from the start and get ticked off as you type. “Show” lets you check what you wrote without deleting it." data-ca="Els requisits es veuen des del principi i es marquen mentre es tecleja. «Veure» permet comprovar el que s’ha escrit sense esborrar-ho.">Los requisitos se ven desde el principio y se marcan mientras se teclea. «Ver» permite comprobar lo escrito sin borrarlo.</p></div>
+      <p class="fase">Error 3: después de fallar</p>
+      <h2>Las reglas que llegan tarde</h2>
+      <div class="motivo mal"><h3>Por qué importa</h3><p>Se escribía a ciegas, tras los puntos, y solo al fallar se descubría que hacían falta ocho caracteres, un número y un símbolo.</p></div>
+      <div class="motivo bien"><h3>Qué cambié</h3><p>Los requisitos se ven desde el principio y se marcan mientras se teclea. «Ver» permite comprobar lo escrito sin borrarlo.</p></div>
     </div>
     <div class="duo" data-r>
-      <figure><figcaption class="nota mal" data-en="Before" data-ca="Abans">Antes</figcaption><img src="assets/img/fittrack/error-3-antes.webp" width="415" height="846" loading="lazy" alt="Requisitos de la contraseña en rojo, mostrados tras el error" data-en-alt="Password requirements in red, shown after the error" data-ca-alt="Requisits de la contrasenya en vermell, mostrats després de l’error"></figure>
-      <figure><figcaption class="nota bien" data-en="After" data-ca="Després">Después</figcaption><img src="assets/img/fittrack/error-3-despues.webp" width="415" height="846" loading="lazy" alt="Requisitos visibles desde el principio, dos ya cumplidos" data-en-alt="Requirements visible from the start, two already met" data-ca-alt="Requisits visibles des del principi, dos ja complerts"></figure>
+      <figure><figcaption class="nota mal">Antes</figcaption><img src="/assets/img/fittrack/error-3-antes.webp" width="415" height="846" loading="lazy" alt="Requisitos de la contraseña en rojo, mostrados tras el error"></figure>
+      <figure><figcaption class="nota bien">Después</figcaption><img src="/assets/img/fittrack/error-3-despues.webp" width="415" height="846" loading="lazy" alt="Requisitos visibles desde el principio, dos ya cumplidos"></figure>
     </div>
   </section>
 
   <section class="caja">
     <div class="cab" data-r>
-      <div><p class="fase" data-en="The journey" data-ca="El recorregut">El recorrido</p><h2 data-en="From the first letter to the daily goal" data-ca="De la primera lletra a la meta diària">De la primera letra a la meta diaria</h2></div>
-      <p data-en="All three fixes together, across the full journey. The error is no longer a compulsory stop." data-ca="Les tres correccions juntes, en el recorregut complet. L’error deixa de ser una parada obligatòria.">Los tres arreglos juntos, en el recorrido completo. El error deja de ser una parada obligatoria.</p>
+      <div><p class="fase">El recorrido</p><h2>De la primera letra a la meta diaria</h2></div>
+      <p>Los tres arreglos juntos, en el recorrido completo. El error deja de ser una parada obligatoria.</p>
     </div>
     <ul class="cuatro recorrido" data-r>
-        <li><img src="assets/img/fittrack/paso-1.webp" width="369" height="754" loading="lazy" alt="Formulario vacío con los requisitos a la vista" data-en-alt="Empty form with the requirements in view" data-ca-alt="Formulari buit amb els requisits a la vista"><h3 data-en="1. Before typing" data-ca="1. Abans d’escriure">1. Antes de escribir</h3><p data-en="The rules are already in view." data-ca="Les regles ja són a la vista.">Las reglas ya están a la vista.</p></li>
-        <li><img src="assets/img/fittrack/paso-2.webp" width="369" height="754" loading="lazy" alt="Formulario relleno con los tres requisitos cumplidos" data-en-alt="Completed form with all three requirements met" data-ca-alt="Formulari omplert amb els tres requisits complerts"><h3 data-en="2. While typing" data-ca="2. En escriure">2. Al escribir</h3><p data-en="Each requirement is ticked off live." data-ca="Cada requisit es marca en viu.">Cada requisito se marca en vivo.</p></li>
-        <li><img src="assets/img/fittrack/paso-3.webp" width="369" height="754" loading="lazy" alt="Botón en estado Entrando" data-en-alt="Button in its signing-in state" data-ca-alt="Botó en estat Entrant"><h3 data-en="3. On submit" data-ca="3. En enviar">3. Al enviar</h3><p data-en="The button confirms you’re being signed in." data-ca="El botó confirma que està entrant.">El botón confirma que está entrando.</p></li>
-        <li><img src="assets/img/fittrack/paso-4.webp" width="369" height="754" loading="lazy" alt="Pantalla de inicio con la meta diaria: 7.240 de 10.000 pasos" data-en-alt="Home screen with the daily goal: 7,240 of 10,000 steps" data-ca-alt="Pantalla d’inici amb la meta diària: 7.240 de 10.000 passos"><h3 data-en="4. Inside" data-ca="4. A dins">4. Dentro</h3><p data-en="Straight to today’s goal." data-ca="Directa a la meta del dia.">Directa a la meta del día.</p></li>
+        <li><img src="/assets/img/fittrack/paso-1.webp" width="369" height="754" loading="lazy" alt="Formulario vacío con los requisitos a la vista"><h3>1. Antes de escribir</h3><p>Las reglas ya están a la vista.</p></li>
+        <li><img src="/assets/img/fittrack/paso-2.webp" width="369" height="754" loading="lazy" alt="Formulario relleno con los tres requisitos cumplidos"><h3>2. Al escribir</h3><p>Cada requisito se marca en vivo.</p></li>
+        <li><img src="/assets/img/fittrack/paso-3.webp" width="369" height="754" loading="lazy" alt="Botón en estado Entrando"><h3>3. Al enviar</h3><p>El botón confirma que está entrando.</p></li>
+        <li><img src="/assets/img/fittrack/paso-4.webp" width="369" height="754" loading="lazy" alt="Pantalla de inicio con la meta diaria: 7.240 de 10.000 pasos"><h3>4. Dentro</h3><p>Directa a la meta del día.</p></li>
       </ul>
   </section>
 
   <section class="caja prueba-ft" id="pruebalo">
     <div data-r>
-      <p class="fase" data-en="Try it" data-ca="Prova-ho">Pruébalo</p>
-      <h2 data-en="Get it wrong, first before and then after" data-ca="Equivoca’t, primer en l’abans i després en el després">Equivócate, primero antes y luego después</h2>
-      <p data-en="Type half an email address or a short password and press the button. Switch versions and try again: you’ll feel the difference straight away." data-ca="Escriu un correu a mitges o una contrasenya curta i prem el botó. Canvia de versió i repeteix: la diferència es nota de seguida.">Escribe un correo a medias o una contraseña corta y pulsa el botón. Cambia de versión y repite: la diferencia se nota al momento.</p>
-      <div class="versiones" role="group" aria-label="Versión del formulario" data-en-aria-label="Form version" data-ca-aria-label="Versió del formulari">
-        <button class="boton" type="button" data-version="antes" aria-pressed="false" data-en="Before" data-ca="Abans">Antes</button>
-        <button class="boton" type="button" data-version="despues" aria-pressed="true" data-en="After" data-ca="Després">Después</button>
+      <p class="fase">Pruébalo</p>
+      <h2>Equivócate, primero antes y luego después</h2>
+      <p>Escribe un correo a medias o una contraseña corta y pulsa el botón. Cambia de versión y repite: la diferencia se nota al momento.</p>
+      <div class="versiones" role="group" aria-label="Versión del formulario">
+        <button class="boton" type="button" data-version="antes" aria-pressed="false">Antes</button>
+        <button class="boton" type="button" data-version="despues" aria-pressed="true">Después</button>
       </div>
-      <p class="dato" data-en="This is a demo: nothing you type is saved or sent. Don’t use a real password." data-ca="És una demo: res del que escriguis es guarda ni s’envia. No facis servir una contrasenya real.">Es una demo: nada de lo que escribas se guarda ni se envía. No uses una contraseña real.</p>
+      <p class="dato">Es una demo: nada de lo que escribas se guarda ni se envía. No uses una contraseña real.</p>
     </div>
     <div class="movil"><div class="ft pantalla" id="demo"><noscript>Activa JavaScript para probar la demo.</noscript></div></div>
   </section>
 
   <section class="caja oscura">
     <div class="cab" data-r>
-      <div><p class="fase" data-en="The component" data-ca="El component">El componente</p><h2 data-en="One field for every moment" data-ca="Un mateix camp per a cada moment">Un mismo campo para cada momento</h2></div>
-      <p data-en="The criteria become component states, ready to use in any other form in the app." data-ca="Els criteris es converteixen en estats del component, llestos per fer servir en qualsevol altre formulari de l’app.">Los criterios se convierten en estados del componente, listos para usar en cualquier otro formulario de la app.</p>
+      <div><p class="fase">El componente</p><h2>Un mismo campo para cada momento</h2></div>
+      <p>Los criterios se convierten en estados del componente, listos para usar en cualquier otro formulario de la app.</p>
     </div>
     <ul class="tres estados" data-r>
-        <li><h3 data-en="Empty" data-ca="Buit">Vacío</h3><p data-en="The label names it and the example guides." data-ca="L’etiqueta anomena i l’exemple orienta.">La etiqueta nombra y el ejemplo orienta.</p><div class="ft"><small data-en="Email" data-ca="Correu electrònic">Correo electrónico</small><div class="campo tenue" data-en="name@email.com" data-ca="nom@correu.com">nombre@correo.com</div></div></li>
-        <li><h3 data-en="Active" data-ca="Actiu">Activo</h3><p data-en="The border shows where you’re typing." data-ca="La vora indica on s’està escrivint.">El borde indica dónde se está escribiendo.</p><div class="ft"><small data-en="Email" data-ca="Correu electrònic">Correo electrónico</small><div class="campo activo">andrea@</div></div></li>
-        <li><h3 data-en="Error" data-ca="Amb error">Con error</h3><p data-en="Colour, border and a sentence with the rule." data-ca="Color, vora i una frase amb la regla.">Color, borde y una frase con la regla.</p><div class="ft"><small data-en="Email" data-ca="Correu electrònic">Correo electrónico</small><div class="campo falla">andrea@correo</div><em data-en="The @ or the domain is missing" data-ca="Falta l’@ o el domini">Falta la @ o el dominio</em></div></li>
-        <li><h3 data-en="Hidden password" data-ca="Contrasenya oculta">Contraseña oculta</h3><p data-en="“Show” is always at hand." data-ca="«Veure» és sempre a mà.">«Ver» está siempre a mano.</p><div class="ft"><small data-en="Password" data-ca="Contrasenya">Contraseña</small><div class="campo"><i class="puntos">••••••••••</i><b data-en="Show" data-ca="Veure">Ver</b></div></div></li>
-        <li><h3 data-en="Visible password" data-ca="Contrasenya visible">Contraseña visible</h3><p data-en="Check it without deleting anything." data-ca="Es comprova sense esborrar res.">Se comprueba sin borrar nada.</p><div class="ft"><small data-en="Password" data-ca="Contrasenya">Contraseña</small><div class="campo activo">Ritmo2026!<b data-en="Hide" data-ca="Amagar">Ocultar</b></div></div></li>
-        <li><h3 data-en="Validated password" data-ca="Contrasenya validada">Contraseña validada</h3><p data-en="Requirements met, before submitting." data-ca="Requisits complerts, abans d’enviar.">Requisitos cumplidos, antes de enviar.</p><div class="ft"><div class="reglas"><strong data-en="Password requirements" data-ca="Requisits de la contrasenya">Requisitos de la contraseña</strong><span class="ok" data-en="At least 8 characters" data-ca="Mínim 8 caràcters">Mínimo 8 caracteres</span><span class="ok" data-en="1 number" data-ca="1 número">1 número</span><span class="ok" data-en="1 special character" data-ca="1 caràcter especial">1 carácter especial</span></div></div></li>
+        <li><h3>Vacío</h3><p>La etiqueta nombra y el ejemplo orienta.</p><div class="ft"><small>Correo electrónico</small><div class="campo tenue">nombre@correo.com</div></div></li>
+        <li><h3>Activo</h3><p>El borde indica dónde se está escribiendo.</p><div class="ft"><small>Correo electrónico</small><div class="campo activo">andrea@</div></div></li>
+        <li><h3>Con error</h3><p>Color, borde y una frase con la regla.</p><div class="ft"><small>Correo electrónico</small><div class="campo falla">andrea@correo</div><em>Falta la @ o el dominio</em></div></li>
+        <li><h3>Contraseña oculta</h3><p>«Ver» está siempre a mano.</p><div class="ft"><small>Contraseña</small><div class="campo"><i class="puntos">••••••••••</i><b>Ver</b></div></div></li>
+        <li><h3>Contraseña visible</h3><p>Se comprueba sin borrar nada.</p><div class="ft"><small>Contraseña</small><div class="campo activo">Ritmo2026!<b>Ocultar</b></div></div></li>
+        <li><h3>Contraseña validada</h3><p>Requisitos cumplidos, antes de enviar.</p><div class="ft"><div class="reglas"><strong>Requisitos de la contraseña</strong><span class="ok">Mínimo 8 caracteres</span><span class="ok">1 número</span><span class="ok">1 carácter especial</span></div></div></li>
       </ul>
   </section>
 
   <section class="caja claro">
-    <div data-r class="primero"><h2 data-en="The best error message is the one you never need to show." data-ca="El millor missatge d’error és el que no cal ensenyar.">El mejor mensaje de error es el que no hace falta enseñar.</h2>
-    <p data-en="Two fields are enough to see the difference between correcting someone and guiding them. It’s a proposal based on best practice, not yet tested with users." data-ca="Amb dos camps n’hi ha prou per veure la diferència entre corregir algú i acompanyar-lo. És una proposta basada en bones pràctiques, encara sense test d’usuaris.">Con dos campos basta para ver la diferencia entre corregir a alguien y acompañarlo. Es una propuesta apoyada en buenas prácticas, todavía sin test de usuarios.</p></div>
-    <div class="sub" data-r><h3 data-en="What’s next" data-ca="El que ve ara">Lo que viene</h3></div>
+    <div data-r class="primero"><h2>El mejor mensaje de error es el que no hace falta enseñar.</h2>
+    <p>Con dos campos basta para ver la diferencia entre corregir a alguien y acompañarlo. Es una propuesta apoyada en buenas prácticas, todavía sin test de usuarios.</p></div>
+    <div class="sub" data-r><h3>Lo que viene</h3></div>
     <ul class="tres linea" data-r>
-        <li><h3 data-en="Test it with people" data-ca="Provar-ho amb persones">Probarlo con personas</h3><p data-en="Measure how many attempts it takes to log in, before and after." data-ca="Mesurar quants intents calen per entrar, abans i després.">Medir cuántos intentos hacen falta para entrar, antes y después.</p></li>
-        <li><h3 data-en="Take it to sign-up" data-ca="Portar-ho al registre">Llevarlo al registro</h3><p data-en="It’s where passwords are created and where visible rules help most." data-ca="És on es crea la contrasenya i on les regles visibles ajuden més.">Es donde se crea la contraseña y donde las reglas visibles ayudan más.</p></li>
-        <li><h3 data-en="Check it with a screen reader" data-ca="Revisar-ho amb lector de pantalla">Revisarlo con lector de pantalla</h3><p data-en="Make sure the error is announced along with its field." data-ca="Comprovar que l’error s’anuncia al costat del seu camp.">Comprobar que el error se anuncia junto a su campo.</p></li>
+        <li><h3>Probarlo con personas</h3><p>Medir cuántos intentos hacen falta para entrar, antes y después.</p></li>
+        <li><h3>Llevarlo al registro</h3><p>Es donde se crea la contraseña y donde las reglas visibles ayudan más.</p></li>
+        <li><h3>Revisarlo con lector de pantalla</h3><p>Comprobar que el error se anuncia junto a su campo.</p></li>
       </ul>
-    <div class="botones"><a class="boton" href="proyectos"><span data-en="See more projects" data-ca="Veure més projectes">Ver más proyectos</span><svg class="icono icono-der" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a><a class="boton" href="contacto" data-en="Let’s talk" data-ca="En parlem?">¿Hablamos?</a></div>
-    <p class="referencia" data-en="Reference: Katie Sherwin, “Placeholders in Form Fields Are Harmful”, Nielsen Norman Group." data-ca="Referència: Katie Sherwin, «Placeholders in Form Fields Are Harmful», Nielsen Norman Group.">Referencia: Katie Sherwin, «Placeholders in Form Fields Are Harmful», Nielsen Norman Group.</p>
+    <div class="botones"><a class="boton" href="proyectos"><span>Ver más proyectos</span><svg class="icono icono-der" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a><a class="boton" href="contacto">¿Hablamos?</a></div>
+    <p class="referencia">Referencia: Katie Sherwin, «Placeholders in Form Fields Are Harmful», Nielsen Norman Group.</p>
   </section>
 
 </main>
+<footer class="caja pie">
+  <svg class="pie-flor" viewBox="0 0 393 422" aria-hidden="true"><path class="petalos" d="M392.24 223.87C388.46 253.78 367.57 271.35 337.4 271.13C329.82 271.08 323.01 270.46 315.15 269.1C331.27 291.11 345.01 316.27 345.49 343.61C346.42 395.12 294.99 427.08 247.11 421.34C216.97 417.73 197.96 397.47 199.11 366.36C199.56 354.12 203.25 343.71 206.62 331.19C195.77 345.84 183.04 356.04 167.19 363.52C138.11 377.26 110.27 386.47 77.75 383.3C62.79 381.83 49.14 376.46 37.85 367.15C10.28 344.38 8.32 304.58 32.59 278.39C42.99 267.18 56.5 260.12 71.51 255.75C85.87 251.58 99.98 251.24 115.89 251.05C105.95 246.84 96.86 243.31 87.69 237.85C66.36 225.15 46.98 210.12 30.26 191.8C14.66 174.69 -3.29 149.39 0.52 126.24C3.16 110.13 16.06 97.97 31.64 94.05C42.18 91.38 52.31 91.69 63.02 92.29C82.7 93.39 100.53 98.89 117.53 108.95C136.74 120.33 153.31 134.27 169.19 149.85C173.21 153.79 176.68 157.79 181.43 161.07C159.8 130.46 137.55 92.8 140.49 55.43C142.32 32.04 155.36 12.4 177.47 4.29C197.65 -3.1 219.51 -0.75 238.36 9.85C256.45 20.02 269.46 36.29 277.08 55.6C289.1 86.11 287.31 121.05 280.07 154.18C289.4 145.62 297.79 138.09 308.92 133.29C333.7 122.6 357.29 131.37 373.06 152.46C388.34 172.92 395.45 198.46 392.24 223.87Z"/></svg>
+  <div class="pie-saludo"><h2>¿Creamos tu diseño a medida?</h2><a class="boton" href="crearmiweb#tu-idea"><span>Cuéntame tu idea</span><svg class="icono icono-der" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a></div>
+  <div class="pie-columnas">
+    <div><h2>Secciones</h2><ul><li><a href="/">Inicio</a></li><li><a href="proyectos" aria-current="true">Proyectos</a></li><li><a href="crearmiweb">Crear mi web</a></li><li><a href="sobremi">Sobre mí</a></li><li><a href="contacto">Contacto</a></li></ul></div>
+    <div><h2>Casos de estudio</h2><ul><li><a href="cecotec">Cecotec</a></li><li><a href="tram">Tram Barcelona</a></li><li><a href="fittrack" aria-current="page">FitTrack</a></li></ul></div>
+    <div><h2>Ayuda</h2><ul><li><a href="crearmiweb#preguntas">Preguntas frecuentes</a></li><li><a href="privacidad">Privacidad</a></li></ul></div>
+    <div><h2>Contacto</h2><ul><li><a href="contacto">Formulario</a></li><li><a href="mailto:claudiahanscontact@gmail.com">claudiahanscontact@gmail.com</a></li><li><a href="https://www.linkedin.com/in/cl%C3%A0udia-hans-9849302b9/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+    <div><h2>Ubicación</h2><p>La Garriga, Barcelona</p><p>Trabajo en el Vallès Oriental y Barcelona</p></div>
+  </div>
+  <div class="pie-final"><p>© 2027 Clàudia Hans</p><p>Diseño UX, gráfico y páginas web</p></div>
+</footer>
 <div class="acceso">
   <div class="acceso-panel" id="acceso-panel" role="dialog" aria-labelledby="acceso-t" hidden>
-    <h2 id="acceso-t" data-en="Accessibility" data-ca="Accessibilitat">Accesibilidad</h2>
-    <fieldset><legend data-en="Appearance" data-ca="Aparença">Apariencia</legend><div class="segmentos"><label class="chip"><input type="radio" name="tema" value="auto" checked><span data-en="Automatic" data-ca="Automàtica">Automática</span></label><label class="chip"><input type="radio" name="tema" value="claro"><span data-en="Light" data-ca="Clara">Clara</span></label><label class="chip"><input type="radio" name="tema" value="oscuro"><span data-en="Dark" data-ca="Fosca">Oscura</span></label></div></fieldset>
-    <fieldset><legend data-en="Text size" data-ca="Mida del text">Tamaño del texto</legend><div class="segmentos"><label class="chip"><input type="radio" name="texto" value="normal" checked><span data-en="Normal" data-ca="Normal">Normal</span></label><label class="chip"><input type="radio" name="texto" value="grande"><span data-en="Large" data-ca="Gran">Grande</span></label><label class="chip"><input type="radio" name="texto" value="enorme"><span data-en="Very large" data-ca="Molt gran">Muy grande</span></label></div></fieldset>
-    <label class="interruptor"><span data-en="Reduce motion" data-ca="Reduir animacions">Reducir animaciones</span><input type="checkbox" role="switch" name="calma"></label>
-    <button class="restablecer" type="button"><span data-en="Reset" data-ca="Restablir">Restablecer</span></button>
+    <h2 id="acceso-t">Accesibilidad</h2>
+    <fieldset><legend>Apariencia</legend><div class="segmentos"><label class="chip"><input type="radio" name="tema" value="auto" checked><span>Automática</span></label><label class="chip"><input type="radio" name="tema" value="claro"><span>Clara</span></label><label class="chip"><input type="radio" name="tema" value="oscuro"><span>Oscura</span></label></div></fieldset>
+    <fieldset><legend>Tamaño del texto</legend><div class="segmentos"><label class="chip"><input type="radio" name="texto" value="normal" checked><span>Normal</span></label><label class="chip"><input type="radio" name="texto" value="grande"><span>Grande</span></label><label class="chip"><input type="radio" name="texto" value="enorme"><span>Muy grande</span></label></div></fieldset>
+    <label class="interruptor"><span>Reducir animaciones</span><input type="checkbox" role="switch" name="calma"></label>
+    <button class="restablecer" type="button"><span>Restablecer</span></button>
   </div>
-  <button class="acceso-boton" type="button" aria-expanded="false" aria-controls="acceso-panel" aria-label="Opciones de accesibilidad" data-en-aria-label="Accessibility options" data-ca-aria-label="Opcions d’accessibilitat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.4" r="1.9"/><path d="M4.5 9c5 1.6 10 1.6 15 0M12 10.2v4.6M8.6 21l3.4-6.2 3.4 6.2"/></svg></button>
+  <button class="acceso-boton" type="button" aria-expanded="false" aria-controls="acceso-panel" aria-label="Opciones de accesibilidad"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.4" r="1.9"/><path d="M4.5 9c5 1.6 10 1.6 15 0M12 10.2v4.6M8.6 21l3.4-6.2 3.4 6.2"/></svg></button>
 </div>
-<script src="script.js?v=db4d8464"></script>
-<script src="fittrack.js?v=4ba168cf"></script>
-<script src="accesibilidad.js?v=493a3a84"></script>
+<script src="/script.js?v=a1901520"></script>
+<script src="/fittrack.js?v=4ba168cf"></script>
+<script src="/accesibilidad.js?v=493a3a84"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a7e15aa898a54c9592fdc61e0f3ca926"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

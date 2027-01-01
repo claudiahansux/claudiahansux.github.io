@@ -9,6 +9,8 @@
   const etiquetas = [...document.querySelectorAll('[data-en-aria-label]')].map(el => ({ el, es: el.getAttribute('aria-label'), en: el.dataset.enAriaLabel, ca: el.dataset.caAriaLabel }));
   const imagenes = [...document.querySelectorAll('[data-en-alt]')].map(el => ({ el, es: el.alt, en: el.dataset.enAlt, ca: el.dataset.caAlt }));
   const botonesIdioma = [...document.querySelectorAll('[data-idioma]')];
+  // En la web publicada cada idioma tiene su dirección (/, /ca/, /en/) y los textos ya vienen traducidos
+  const porDireccion = 'rutas' in document.documentElement.dataset;
   let idioma = 'es';
 
   // Separa los servicios en palabras para que se escriban una tras otra, como a mano
@@ -31,16 +33,17 @@
     for (const t of textos) t.el.innerHTML = t[nuevo] ?? t.es;
     for (const t of etiquetas) t.el.setAttribute('aria-label', t[nuevo] ?? t.es);
     for (const t of imagenes) t.el.alt = t[nuevo] ?? t.es;
-    for (const b of botonesIdioma) b.setAttribute('aria-pressed', b.dataset.idioma === nuevo);
+    if (!porDireccion) for (const b of botonesIdioma) b.setAttribute('aria-pressed', b.dataset.idioma === nuevo);
     separarServicios();
   };
   // Primera visita: catalán si es el idioma principal del dispositivo; si no, español. Después manda lo que elija la persona
   let guardado = /^ca\b/i.test(navigator.language || '') ? 'ca' : 'es';
   try { guardado = localStorage.getItem('idioma') || guardado; } catch { /* sin almacenamiento */ }
-  ponerIdioma(['ca', 'en'].includes(guardado) ? guardado : 'es');
+  ponerIdioma(porDireccion ? document.documentElement.lang : ['ca', 'en'].includes(guardado) ? guardado : 'es');
   for (const b of botonesIdioma) b.addEventListener('click', () => {
-    ponerIdioma(b.dataset.idioma);
-    try { localStorage.setItem('idioma', idioma); } catch { /* sin almacenamiento */ }
+    if (porDireccion) b.hash = location.hash; // el enlace lleva a la misma página en el otro idioma
+    else ponerIdioma(b.dataset.idioma);
+    try { localStorage.setItem('idioma', b.dataset.idioma); } catch { /* sin almacenamiento */ }
   });
 
   // Menú hamburguesa en móvil
@@ -127,15 +130,4 @@
   }, { passive: true });
   alScroll();
 
-  // El botón del correo abre el gestor de correo y además copia la dirección
-  const aviso = document.getElementById('aviso');
-  let reloj;
-  document.getElementById('correo')?.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText('claudiahans12@gmail.com');
-      aviso.textContent = { es: 'Correo copiado.', ca: 'Correu copiat.', en: 'Email copied.' }[idioma];
-      clearTimeout(reloj);
-      reloj = setTimeout(() => { aviso.textContent = ''; }, 3000);
-    } catch { /* sin permiso para copiar: el enlace sigue funcionando */ }
-  });
 }

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-rutas>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitTrack: UX case study of a login | Clàudia Hans</title>
+<meta name="description" content="Redesign of a sports app’s login, with an interactive before-and-after demo.">
+<link rel="canonical" href="https://claudiahans.site/en/fittrack">
+<link rel="alternate" hreflang="es" href="https://claudiahans.site/fittrack">
+<link rel="alternate" hreflang="ca" href="https://claudiahans.site/ca/fittrack">
+<link rel="alternate" hreflang="en" href="https://claudiahans.site/en/fittrack">
+<link rel="alternate" hreflang="x-default" href="https://claudiahans.site/fittrack">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clàudia Hans">
+<meta property="og:title" content="FitTrack: UX case study of a login | Clàudia Hans">
+<meta property="og:description" content="Redesign of a sports app’s login, with an interactive before-and-after demo.">
+<meta property="og:url" content="https://claudiahans.site/en/fittrack">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://claudiahans.site/assets/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f5f5">
+<link rel="icon" href="/assets/img/flor.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=1e928bd4">
+<script>{ const d = document.documentElement, l = k => { try { return localStorage.getItem(k); } catch { return null; } }; d.classList.add('js'); const t = l('tema'); d.dataset.tema = t === 'oscuro' || (t !== 'claro' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'oscuro' : 'claro'; if (['grande', 'enorme'].includes(l('texto'))) d.dataset.texto = l('texto'); d.classList.toggle('calma', l('calma') === 'si'); }</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Skip to content</a>
+
+<header class="nav">
+  <a class="logo" href="/en/" aria-label="Clàudia Hans, home">
+    <img src="/assets/img/logo-texto.png" width="1240" height="286" alt="">
+    <svg viewBox="0 0 393 422" aria-hidden="true"><path d="M392.24 223.87C388.46 253.78 367.57 271.35 337.4 271.13C329.82 271.08 323.01 270.46 315.15 269.1C331.27 291.11 345.01 316.27 345.49 343.61C346.42 395.12 294.99 427.08 247.11 421.34C216.97 417.73 197.96 397.47 199.11 366.36C199.56 354.12 203.25 343.71 206.62 331.19C195.77 345.84 183.04 356.04 167.19 363.52C138.11 377.26 110.27 386.47 77.75 383.3C62.79 381.83 49.14 376.46 37.85 367.15C10.28 344.38 8.32 304.58 32.59 278.39C42.99 267.18 56.5 260.12 71.51 255.75C85.87 251.58 99.98 251.24 115.89 251.05C105.95 246.84 96.86 243.31 87.69 237.85C66.36 225.15 46.98 210.12 30.26 191.8C14.66 174.69 -3.29 149.39 0.52 126.24C3.16 110.13 16.06 97.97 31.64 94.05C42.18 91.38 52.31 91.69 63.02 92.29C82.7 93.39 100.53 98.89 117.53 108.95C136.74 120.33 153.31 134.27 169.19 149.85C173.21 153.79 176.68 157.79 181.43 161.07C159.8 130.46 137.55 92.8 140.49 55.43C142.32 32.04 155.36 12.4 177.47 4.29C197.65 -3.1 219.51 -0.75 238.36 9.85C256.45 20.02 269.46 36.29 277.08 55.6C289.1 86.11 287.31 121.05 280.07 154.18C289.4 145.62 297.79 138.09 308.92 133.29C333.7 122.6 357.29 131.37 373.06 152.46C388.34 172.92 395.45 198.46 392.24 223.87Z"/></svg>
+  </a>
+  <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+  <div class="menu" id="menu"><div class="menu-interior">
+  <nav aria-label="Main">
+    <a href="proyectos" aria-current="true">Projects</a>
+    <a href="sobremi">About me</a>
+    <a href="crearmiweb">Get a website</a>
+    <a href="contacto">Contact</a>
+  </nav>
+  <div class="idioma" role="group" aria-label="Language">
+    <a href="/ca/fittrack" data-idioma="ca" lang="ca" hreflang="ca" aria-label="CA, català">CA</a><span aria-hidden="true">/</span>
+    <a href="/fittrack" data-idioma="es" lang="es" hreflang="es" aria-label="ES, español">ES</a><span aria-hidden="true">/</span>
+    <a href="/en/fittrack" data-idioma="en" lang="en" hreflang="en" aria-label="EN, English" aria-current="true">EN</a>
+  </div>
+  <svg class="menu-flor" viewBox="0 0 393 422" aria-hidden="true"><path d="M392.24 223.87C388.46 253.78 367.57 271.35 337.4 271.13C329.82 271.08 323.01 270.46 315.15 269.1C331.27 291.11 345.01 316.27 345.49 343.61C346.42 395.12 294.99 427.08 247.11 421.34C216.97 417.73 197.96 397.47 199.11 366.36C199.56 354.12 203.25 343.71 206.62 331.19C195.77 345.84 183.04 356.04 167.19 363.52C138.11 377.26 110.27 386.47 77.75 383.3C62.79 381.83 49.14 376.46 37.85 367.15C10.28 344.38 8.32 304.58 32.59 278.39C42.99 267.18 56.5 260.12 71.51 255.75C85.87 251.58 99.98 251.24 115.89 251.05C105.95 246.84 96.86 243.31 87.69 237.85C66.36 225.15 46.98 210.12 30.26 191.8C14.66 174.69 -3.29 149.39 0.52 126.24C3.16 110.13 16.06 97.97 31.64 94.05C42.18 91.38 52.31 91.69 63.02 92.29C82.7 93.39 100.53 98.89 117.53 108.95C136.74 120.33 153.31 134.27 169.19 149.85C173.21 153.79 176.68 157.79 181.43 161.07C159.8 130.46 137.55 92.8 140.49 55.43C142.32 32.04 155.36 12.4 177.47 4.29C197.65 -3.1 219.51 -0.75 238.36 9.85C256.45 20.02 269.46 36.29 277.08 55.6C289.1 86.11 287.31 121.05 280.07 154.18C289.4 145.62 297.79 138.09 308.92 133.29C333.7 122.6 357.29 131.37 373.06 152.46C388.34 172.92 395.45 198.46 392.24 223.87Z"/></svg>
+  </div></div>
+</header>
+
+<main id="contenido" class="caso fittrack">
+  <section class="caja caso-hero">
+    <div>
+      <a class="volver" href="proyectos">← Projects</a>
+      <p class="cliente">FitTrack</p>
+      <h1>A login that warns you before it fails</h1>
+      <p class="intro">An experience where people know what’s being asked before they type, not after they fail.</p>
+    </div>
+    <dl class="ficha">
+      <div><dt>Project</dt><dd>UX case study: improving a login form</dd></div>
+      <div><dt>Product</dt><dd>FitTrack, a mobile fitness app</dd></div>
+      <div><dt>Approach</dt><dd>Usability error review and redesign</dd></div>
+      <div><dt>Deliverable</dt><dd>Interactive prototype showing before and after</dd></div>
+    </dl>
+  </section>
+
+  <figure class="caja foto-caja"><img src="/assets/img/fittrack/correr-2000.webp" srcset="/assets/img/fittrack/correr-1000.webp 1000w, /assets/img/fittrack/correr-2000.webp 2000w" sizes="(max-width: 1440px) 93vw, 1340px" width="2000" height="1125" alt="A woman runs by the sea while looking at her phone"></figure>
+
+  <section class="caja">
+    <div class="cab" data-r>
+      <div><p class="fase">The challenge</p><h2>Two fields, three ways to get it wrong</h2></div>
+      <p>Getting into a fitness app should be the easy part. But this form went silent at the three moments when a hint was needed.</p>
+    </div>
+    <ul class="tres linea roja" data-r>
+        <li><p class="rojo">While typing</p><h3>The label disappears</h3><p>The field’s name vanishes with the first letter.</p></li>
+        <li><p class="rojo">On submit</p><h3>The message doesn’t say what’s wrong</h3><p>A single generic message, far from the fields.</p></li>
+        <li><p class="rojo">After failing</p><h3>The rules arrive late</h3><p>Password requirements only show once it’s already an error.</p></li>
+      </ul>
+  </section>
+
+  <section class="caja oscura">
+    <div class="cab" data-r>
+      <div><p class="fase">The idea</p><h2>Prevent the error instead of reporting it</h2></div>
+      <p>That was the idea behind the redesign. I turned it into three criteria, one for each flaw.</p>
+    </div>
+    <ul class="tres linea" data-r>
+        <li><h3>Always name it</h3><p>Every field says what it is, even when filled in.</p></li>
+        <li><h3>Point to the exact spot</h3><p>The error says which field failed and why, right there.</p></li>
+        <li><h3>Show the rules first</h3><p>Requirements are visible before the first letter is typed.</p></li>
+      </ul>
+  </section>
+
+  <section class="caja error">
+    <div data-r>
+      <p class="fase">Error 1: while typing</p>
+      <h2>The label that erases itself</h2>
+      <div class="motivo mal"><h3>Why it matters</h3><p>The placeholder acted as the label. Once people start typing, they lose the reference and can’t check their details before submitting.</p></div>
+      <div class="motivo bien"><h3>What I changed</h3><p>The label stays fixed above the field. The placeholder is now just a format example.</p></div>
+      <div class="contraste"><div><b class="rojo">3.4:1</b><span>placeholder contrast</span></div><div><b class="verde">5.8:1</b><span>fixed label contrast</span></div></div>
+      <p>The accessible minimum for text is 4.5:1 (WCAG AA).</p>
+    </div>
+    <div class="duo" data-r>
+      <figure><figcaption class="nota mal">Before</figcaption><img src="/assets/img/fittrack/error-1-antes.webp" width="415" height="846" loading="lazy" alt="Form with no labels above the fields"></figure>
+      <figure><figcaption class="nota bien">After</figcaption><img src="/assets/img/fittrack/error-1-despues.webp" width="415" height="846" loading="lazy" alt="Form with fixed Email and Password labels"></figure>
+    </div>
+  </section>
+
+  <section class="caja error">
+    <div data-r>
+      <p class="fase">Error 2: on submit</p>
+      <h2>An error that explains nothing</h2>
+      <div class="motivo mal"><h3>Why it matters</h3><p>“An error has occurred” isn’t information. Was it the email, the password or the server? You have to guess.</p></div>
+      <div class="motivo bien"><h3>What I changed</h3><p>The message sums up how many fields failed and which ones. Each field repeats its error alongside, with the specific rule, so everything can be fixed at once.</p></div>
+    </div>
+    <div class="duo" data-r>
+      <figure><figcaption class="nota mal">Before</figcaption><img src="/assets/img/fittrack/error-2-antes.webp" width="415" height="846" loading="lazy" alt="Generic message: an error has occurred"></figure>
+      <figure><figcaption class="nota bien">After</figcaption><img src="/assets/img/fittrack/error-2-despues.webp" width="415" height="846" loading="lazy" alt="Message naming both fields, with a specific error under each"></figure>
+    </div>
+  </section>
+
+  <section class="caja error">
+    <div data-r>
+      <p class="fase">Error 3: after failing</p>
+      <h2>The rules that arrive late</h2>
+      <div class="motivo mal"><h3>Why it matters</h3><p>People typed blind, behind the dots, and only on failing did they find out they needed eight characters, a number and a symbol.</p></div>
+      <div class="motivo bien"><h3>What I changed</h3><p>Requirements are visible from the start and get ticked off as you type. “Show” lets you check what you wrote without deleting it.</p></div>
+    </div>
+    <div class="duo" data-r>
+      <figure><figcaption class="nota mal">Before</figcaption><img src="/assets/img/fittrack/error-3-antes.webp" width="415" height="846" loading="lazy" alt="Password requirements in red, shown after the error"></figure>
+      <figure><figcaption class="nota bien">After</figcaption><img src="/assets/img/fittrack/error-3-despues.webp" width="415" height="846" loading="lazy" alt="Requirements visible from the start, two already met"></figure>
+    </div>
+  </section>
+
+  <section class="caja">
+    <div class="cab" data-r>
+      <div><p class="fase">The journey</p><h2>From the first letter to the daily goal</h2></div>
+      <p>All three fixes together, across the full journey. The error is no longer a compulsory stop.</p>
+    </div>
+    <ul class="cuatro recorrido" data-r>
+        <li><img src="/assets/img/fittrack/paso-1.webp" width="369" height="754" loading="lazy" alt="Empty form with the requirements in view"><h3>1. Before typing</h3><p>The rules are already in view.</p></li>
+        <li><img src="/assets/img/fittrack/paso-2.webp" width="369" height="754" loading="lazy" alt="Completed form with all three requirements met"><h3>2. While typing</h3><p>Each requirement is ticked off live.</p></li>
+        <li><img src="/assets/img/fittrack/paso-3.webp" width="369" height="754" loading="lazy" alt="Button in its signing-in state"><h3>3. On submit</h3><p>The button confirms you’re being signed in.</p></li>
+        <li><img src="/assets/img/fittrack/paso-4.webp" width="369" height="754" loading="lazy" alt="Home screen with the daily goal: 7,240 of 10,000 steps"><h3>4. Inside</h3><p>Straight to today’s goal.</p></li>
+      </ul>
+  </section>
+
+  <section class="caja prueba-ft" id="pruebalo">
+    <div data-r>
+      <p class="fase">Try it</p>
+      <h2>Get it wrong, first before and then after</h2>
+      <p>Type half an email address or a short password and press the button. Switch versions and try again: you’ll feel the difference straight away.</p>
+      <div class="versiones" role="group" aria-label="Form version">
+        <button class="boton" type="button" data-version="antes" aria-pressed="false">Before</button>
+        <button class="boton" type="button" data-version="despues" aria-pressed="true">After</button>
+      </div>
+      <p class="dato">This is a demo: nothing you type is saved or sent. Don’t use a real password.</p>
+    </div>
+    <div class="movil"><div class="ft pantalla" id="demo"><noscript>Activa JavaScript para probar la demo.</noscript></div></div>
+  </section>
+
+  <section class="caja oscura">
+    <div class="cab" data-r>
+      <div><p class="fase">The component</p><h2>One field for every moment</h2></div>
+      <p>The criteria become component states, ready to use in any other form in the app.</p>
+    </div>
+    <ul class="tres estados" data-r>
+        <li><h3>Empty</h3><p>The label names it and the example guides.</p><div class="ft"><small>Email</small><div class="campo tenue">name@email.com</div></div></li>
+        <li><h3>Active</h3><p>The border shows where you’re typing.</p><div class="ft"><small>Email</small><div class="campo activo">andrea@</div></div></li>
+        <li><h3>Error</h3><p>Colour, border and a sentence with the rule.</p><div class="ft"><small>Email</small><div class="campo falla">andrea@correo</div><em>The @ or the domain is missing</em></div></li>
+        <li><h3>Hidden password</h3><p>“Show” is always at hand.</p><div class="ft"><small>Password</small><div class="campo"><i class="puntos">••••••••••</i><b>Show</b></div></div></li>
+        <li><h3>Visible password</h3><p>Check it without deleting anything.</p><div class="ft"><small>Password</small><div class="campo activo">Ritmo2026!<b>Hide</b></div></div></li>
+        <li><h3>Validated password</h3><p>Requirements met, before submitting.</p><div class="ft"><div class="reglas"><strong>Password requirements</strong><span class="ok">At least 8 characters</span><span class="ok">1 number</span><span class="ok">1 special character</span></div></div></li>
+      </ul>
+  </section>
+
+  <section class="caja claro">
+    <div data-r class="primero"><h2>The best error message is the one you never need to show.</h2>
+    <p>Two fields are enough to see the difference between correcting someone and guiding them. It’s a proposal based on best practice, not yet tested with users.</p></div>
+    <div class="sub" data-r><h3>What’s next</h3></div>
+    <ul class="tres linea" data-r>
+        <li><h3>Test it with people</h3><p>Measure how many attempts it takes to log in, before and after.</p></li>
+        <li><h3>Take it to sign-up</h3><p>It’s where passwords are created and where visible rules help most.</p></li>
+        <li><h3>Check it with a screen reader</h3><p>Make sure the error is announced along with its field.</p></li>
+      </ul>
+    <div class="botones"><a class="boton" href="proyectos"><span>See more projects</span><svg class="icono icono-der" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a><a class="boton" href="contacto">Let’s talk</a></div>
+    <p class="referencia">Reference: Katie Sherwin, “Placeholders in Form Fields Are Harmful”, Nielsen Norman Group.</p>
+  </section>
+
+</main>
+<footer class="caja pie">
+  <svg class="pie-flor" viewBox="0 0 393 422" aria-hidden="true"><path class="petalos" d="M392.24 223.87C388.46 253.78 367.57 271.35 337.4 271.13C329.82 271.08 323.01 270.46 315.15 269.1C331.27 291.11 345.01 316.27 345.49 343.61C346.42 395.12 294.99 427.08 247.11 421.34C216.97 417.73 197.96 397.47 199.11 366.36C199.56 354.12 203.25 343.71 206.62 331.19C195.77 345.84 183.04 356.04 167.19 363.52C138.11 377.26 110.27 386.47 77.75 383.3C62.79 381.83 49.14 376.46 37.85 367.15C10.28 344.38 8.32 304.58 32.59 278.39C42.99 267.18 56.5 260.12 71.51 255.75C85.87 251.58 99.98 251.24 115.89 251.05C105.95 246.84 96.86 243.31 87.69 237.85C66.36 225.15 46.98 210.12 30.26 191.8C14.66 174.69 -3.29 149.39 0.52 126.24C3.16 110.13 16.06 97.97 31.64 94.05C42.18 91.38 52.31 91.69 63.02 92.29C82.7 93.39 100.53 98.89 117.53 108.95C136.74 120.33 153.31 134.27 169.19 149.85C173.21 153.79 176.68 157.79 181.43 161.07C159.8 130.46 137.55 92.8 140.49 55.43C142.32 32.04 155.36 12.4 177.47 4.29C197.65 -3.1 219.51 -0.75 238.36 9.85C256.45 20.02 269.46 36.29 277.08 55.6C289.1 86.11 287.31 121.05 280.07 154.18C289.4 145.62 297.79 138.09 308.92 133.29C333.7 122.6 357.29 131.37 373.06 152.46C388.34 172.92 395.45 198.46 392.24 223.87Z"/></svg>
+  <div class="pie-saludo"><h2>Shall we create your custom design?</h2><a class="boton" href="crearmiweb#tu-idea"><span>Tell me your idea</span><svg class="icono icono-der" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a></div>
+  <div class="pie-columnas">
+    <div><h2>Sections</h2><ul><li><a href="/en/">Home</a></li><li><a href="proyectos" aria-current="true">Projects</a></li><li><a href="crearmiweb">Get a website</a></li><li><a href="sobremi">About me</a></li><li><a href="contacto">Contact</a></li></ul></div>
+    <div><h2>Case studies</h2><ul><li><a href="cecotec">Cecotec</a></li><li><a href="tram">Tram Barcelona</a></li><li><a href="fittrack" aria-current="page">FitTrack</a></li></ul></div>
+    <div><h2>Help</h2><ul><li><a href="crearmiweb#preguntas">Frequently asked questions</a></li><li><a href="privacidad">Privacy</a></li></ul></div>
+    <div><h2>Contact</h2><ul><li><a href="contacto">Form</a></li><li><a href="mailto:claudiahanscontact@gmail.com">claudiahanscontact@gmail.com</a></li><li><a href="https://www.linkedin.com/in/cl%C3%A0udia-hans-9849302b9/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+    <div><h2>Location</h2><p>La Garriga, Barcelona</p><p>Working across Vallès Oriental and Barcelona</p></div>
+  </div>
+  <div class="pie-final"><p>© 2027 Clàudia Hans</p><p>UX, graphic and website design</p></div>
+</footer>
+<div class="acceso">
+  <div class="acceso-panel" id="acceso-panel" role="dialog" aria-labelledby="acceso-t" hidden>
+    <h2 id="acceso-t">Accessibility</h2>
+    <fieldset><legend>Appearance</legend><div class="segmentos"><label class="chip"><input type="radio" name="tema" value="auto" checked><span>Automatic</span></label><label class="chip"><input type="radio" name="tema" value="claro"><span>Light</span></label><label class="chip"><input type="radio" name="tema" value="oscuro"><span>Dark</span></label></div></fieldset>
+    <fieldset><legend>Text size</legend><div class="segmentos"><label class="chip"><input type="radio" name="texto" value="normal" checked><span>Normal</span></label><label class="chip"><input type="radio" name="texto" value="grande"><span>Large</span></label><label class="chip"><input type="radio" name="texto" value="enorme"><span>Very large</span></label></div></fieldset>
+    <label class="interruptor"><span>Reduce motion</span><input type="checkbox" role="switch" name="calma"></label>
+    <button class="restablecer" type="button"><span>Reset</span></button>
+  </div>
+  <button class="acceso-boton" type="button" aria-expanded="false" aria-controls="acceso-panel" aria-label="Accessibility options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.4" r="1.9"/><path d="M4.5 9c5 1.6 10 1.6 15 0M12 10.2v4.6M8.6 21l3.4-6.2 3.4 6.2"/></svg></button>
+</div>
+<script src="/script.js?v=a1901520"></script>
+<script src="/fittrack.js?v=4ba168cf"></script>
+<script src="/accesibilidad.js?v=493a3a84"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a7e15aa898a54c9592fdc61e0f3ca926"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

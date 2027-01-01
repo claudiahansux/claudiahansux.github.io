@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ca" data-rutas>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tram Barcelona: cas de disseny de serveis | Clàudia Hans</title>
+<meta name="description" content="Design sprint en equip per millorar el transbordament al tramvia de Barcelona: app, parada, vagó i màquina de bitllets.">
+<link rel="canonical" href="https://claudiahans.site/ca/tram">
+<link rel="alternate" hreflang="es" href="https://claudiahans.site/tram">
+<link rel="alternate" hreflang="ca" href="https://claudiahans.site/ca/tram">
+<link rel="alternate" hreflang="en" href="https://claudiahans.site/en/tram">
+<link rel="alternate" hreflang="x-default" href="https://claudiahans.site/tram">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clàudia Hans">
+<meta property="og:title" content="Tram Barcelona: cas de disseny de serveis | Clàudia Hans">
+<meta property="og:description" content="Design sprint en equip per millorar el transbordament al tramvia de Barcelona: app, parada, vagó i màquina de bitllets.">
+<meta property="og:url" content="https://claudiahans.site/ca/tram">
+<meta property="og:locale" content="ca_ES">
+<meta property="og:image" content="https://claudiahans.site/assets/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f5f5">
+<link rel="icon" href="/assets/img/flor.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=1e928bd4">
+<script>{ const d = document.documentElement, l = k => { try { return localStorage.getItem(k); } catch { return null; } }; d.classList.add('js'); const t = l('tema'); d.dataset.tema = t === 'oscuro' || (t !== 'claro' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'oscuro' : 'claro'; if (['grande', 'enorme'].includes(l('texto'))) d.dataset.texto = l('texto'); d.classList.toggle('calma', l('calma') === 'si'); }</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contingut</a>
+
+<header class="nav">
+  <a class="logo" href="/ca/" aria-label="Clàudia Hans, inici">
+    <img src="/assets/img/logo-texto.png" width="1240" height="286" alt="">
+    <svg viewBox="0 0 393 422" aria-hidden="true"><path d="M392.24 223.87C388.46 253.78 367.57 271.35 337.4 271.13C329.82 271.08 323.01 270.46 315.15 269.1C331.27 291.11 345.01 316.27 345.49 343.61C346.42 395.12 294.99 427.08 247.11 421.34C216.97 417.73 197.96 397.47 199.11 366.36C199.56 354.12 203.25 343.71 206.62 331.19C195.77 345.84 183.04 356.04 167.19 363.52C138.11 377.26 110.27 386.47 77.75 383.3C62.79 381.83 49.14 376.46 37.85 367.15C10.28 344.38 8.32 304.58 32.59 278.39C42.99 267.18 56.5 260.12 71.51 255.75C85.87 251.58 99.98 251.24 115.89 251.05C105.95 246.84 96.86 243.31 87.69 237.85C66.36 225.15 46.98 210.12 30.26 191.8C14.66 174.69 -3.29 149.39 0.52 126.24C3.16 110.13 16.06 97.97 31.64 94.05C42.18 91.38 52.31 91.69 63.02 92.29C82.7 93.39 100.53 98.89 117.53 108.95C136.74 120.33 153.31 134.27 169.19 149.85C173.21 153.79 176.68 157.79 181.43 161.07C159.8 130.46 137.55 92.8 140.49 55.43C142.32 32.04 155.36 12.4 177.47 4.29C197.65 -3.1 219.51 -0.75 238.36 9.85C256.45 20.02 269.46 36.29 277.08 55.6C289.1 86.11 287.31 121.05 280.07 154.18C289.4 145.62 297.79 138.09 308.92 133.29C333.7 122.6 357.29 131.37 373.06 152.46C388.34 172.92 395.45 198.46 392.24 223.87Z"/></svg>
+  </a>
+  <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><span></span><span></span></button>
+  <div class="menu" id="menu"><div class="menu-interior">
+  <nav aria-label="Principal">
+    <a href="proyectos" aria-current="true">Projectes</a>
+    <a href="sobremi">Sobre mi</a>
+    <a href="crearmiweb">Crear el meu web</a>
+    <a href="contacto">Contacte</a>
+  </nav>
+  <div class="idioma" role="group" aria-label="Idioma">
+    <a href="/ca/tram" data-idioma="ca" lang="ca" hreflang="ca" aria-label="CA, català" aria-current="true">CA</a><span aria-hidden="true">/</span>
+    <a href="/tram" data-idioma="es" lang="es" hreflang="es" aria-label="ES, español">ES</a><span aria-hidden="true">/</span>
+    <a href="/en/tram" data-idioma="en" lang="en" hreflang="en" aria-label="EN, English">EN</a>
+  </div>
+  <svg class="menu-flor" viewBox="0 0 393 422" aria-hidden="true"><path d="M392.24 223.87C388.46 253.78 367.57 271.35 337.4 271.13C329.82 271.08 323.01 270.46 315.15 269.1C331.27 291.11 345.01 316.27 345.49 343.61C346.42 395.12 294.99 427.08 247.11 421.34C216.97 417.73 197.96 397.47 199.11 366.36C199.56 354.12 203.25 343.71 206.62 331.19C195.77 345.84 183.04 356.04 167.19 363.52C138.11 377.26 110.27 386.47 77.75 383.3C62.79 381.83 49.14 376.46 37.85 367.15C10.28 344.38 8.32 304.58 32.59 278.39C42.99 267.18 56.5 260.12 71.51 255.75C85.87 251.58 99.98 251.24 115.89 251.05C105.95 246.84 96.86 243.31 87.69 237.85C66.36 225.15 46.98 210.12 30.26 191.8C14.66 174.69 -3.29 149.39 0.52 126.24C3.16 110.13 16.06 97.97 31.64 94.05C42.18 91.38 52.31 91.69 63.02 92.29C82.7 93.39 100.53 98.89 117.53 108.95C136.74 120.33 153.31 134.27 169.19 149.85C173.21 153.79 176.68 157.79 181.43 161.07C159.8 130.46 137.55 92.8 140.49 55.43C142.32 32.04 155.36 12.4 177.47 4.29C197.65 -3.1 219.51 -0.75 238.36 9.85C256.45 20.02 269.46 36.29 277.08 55.6C289.1 86.11 287.31 121.05 280.07 154.18C289.4 145.62 297.79 138.09 308.92 133.29C333.7 122.6 357.29 131.37 373.06 152.46C388.34 172.92 395.45 198.46 392.24 223.87Z"/></svg>
+  </div></div>
+</header>
+
+<main id="contenido" class="caso tram">
+  <section class="caja caso-hero con-arte">
+    <div>
+      <a class="volver" href="proyectos">← Projectes</a>
+      <p class="cliente">Tram Barcelona</p>
+      <h1>Canviar de tram sense perdre’s</h1>
+      <p class="intro">Design sprint en equip per redissenyar el transbordament al tramvia de Barcelona: a l’app, a la parada, al vagó i a la màquina de bitllets.</p>
+    </div>
+    <img class="arte" src="/assets/img/tram/portada.webp" width="1200" height="1433" alt="Panell d’arribades de la parada Marina i app amb el viatge en directe">
+    <dl class="ficha">
+      <div><dt>Clàudia Hans (jo)</dt><dd>Prototipatge físic i digital</dd></div>
+      <div><dt>Raquel Pimentel</dt><dd>Mapatge: journey i blueprint</dd></div>
+      <div><dt>Rocío Tirado</dt><dd>Investigació i stakeholders</dd></div>
+      <div><dt>Natàlia Canet</dt><dd>Project manager i narrativa</dd></div>
+    </dl>
+  </section>
+
+  <section class="caja partida">
+    <div data-r>
+      <p class="fase">El repte</p>
+      <h2>Les vies ja es toquen. <br>La informació, no.</h2>
+      <p>El projecte parteix d’un escenari: les obres que uneixen el Trambaix i el Trambesòs s’han acabat i la ciutat es creua en una sola línia.</p>
+      <p>Però qui canvia de xarxa continua amb els mateixos dubtes: si ha de tornar a validar, si el pròxim tram és el seu i què passa si hi ha una avaria.</p>
+    </div>
+    <svg class="red" data-r viewBox="0 0 490 220" role="img" aria-label="Trambaix, amb T1, T2 i T3, arriba a Francesc Macià. Trambesòs, amb T4, T5 i T6, surt de Verdaguer. Entre les dues parades hi ha una incògnita.">
+      <g fill="none" stroke-linecap="round" stroke-width="9"><path stroke="#8cc7bc" d="M8 50 78 110 8 170M8 110h70M482 50l-70 60 70 60M482 110h-70"/><path stroke="#2e9383" d="M78 110h86M412 110h-86"/><path class="duda" stroke="#c41e3f" stroke-width="6" stroke-dasharray="0 15" d="M188 110h118"/></g>
+      <g fill="#fff" stroke="#0d2b26" stroke-width="5"><circle cx="168" cy="110" r="12"/><circle cx="322" cy="110" r="12"/></g>
+      <g text-anchor="middle"><text x="86" y="26" class="linea-red">Trambaix</text><text x="404" y="26" class="linea-red">Trambesòs</text><text x="245" y="92" class="incognita">?</text><text x="168" y="150">Francesc Macià</text><text x="322" y="150">Verdaguer</text><text x="86" y="208" class="suave">T1, T2 i T3</text><text x="404" y="208" class="suave">T4, T5 i T6</text></g>
+    </svg>
+  </section>
+
+  <section class="caja oscura">
+    <div class="cab" data-r>
+      <div><p class="fase">El format</p><h2>Quatre càrrecs, un sprint i un servei sencer</h2></div>
+      <p>Vam treballar en format design sprint amb eines de disseny de serveis. Cada persona va liderar una part i el projecte va avançar en cinc fases.</p>
+    </div>
+    <ul class="cinco linea" data-r>
+        <li><h3>1. Entendre</h3><p>Dades, personas, journey i blueprint</p></li>
+        <li><h3>2. Idear</h3><p>Una millora per a cada etapa del viatge</p></li>
+        <li><h3>3. Decidir</h3><p>Quines millores passen a prototip</p></li>
+        <li><h3>4. Prototipar</h3><p>L’app i quatre suports físics</p></li>
+        <li><h3>5. Validar</h3><p>El viatge d’abans i el de després</p></li>
+      </ul>
+  </section>
+
+  <section class="caja">
+    <div class="cab" data-r>
+      <div><p class="fase">1. Entendre</p><h2>Qui viatja, quan i amb quin bitllet</h2></div>
+      <p>Vam creuar dades públiques de TRAM i de l’enquesta de mobilitat EMEF (ATM) per entendre on estreny el transbordament.</p>
+    </div>
+    <div class="tres" data-r>
+      <div><h3>La xarxa</h3><p class="dato">29,2 km de via</p>
+        <ul class="red-cifras"><li><b>30 M</b><span>de viatges l’any</span></li><li><b>6</b><span>línies en dues xarxes</span></li><li><b>56</b><span>parades</span></li><li><b>9</b><span>municipis</span></li></ul></div>
+      <div><h3>El viatge</h3><p class="dato">Motiu i freqüència</p>
+        <div class="barras"><div><span>Per feina</span><b>41 %</b><i style="--v:41%"></i></div><div><span>Per estudis</span><b>18 %</b><i style="--v:18%"></i></div><div><span>Cada dia</span><b>38 %</b><i style="--v:38%"></i></div><div><span>2 o 3 cops per setmana</span><b>27 %</b><i style="--v:27%"></i></div></div></div>
+      <div><h3>El bitllet</h3><p class="dato">Repartiment de títols</p>
+        <div class="barras"><div><span>T-usual</span><b>34 %</b><i style="--v:34%"></i></div><div class="alerta"><span>T-casual</span><b>29 %</b><i style="--v:29%"></i></div><div><span>T-jove</span><b>12 %</b><i style="--v:12%"></i></div><div class="alerta"><span>Bitllet senzill</span><b>9 %</b><i style="--v:9%"></i></div></div></div>
+    </div>
+    <p class="hallazgo" data-r>El 38 % viatja amb títols de viatges limitats: són els que més temen pagar dues vegades.</p>
+    <p class="referencia">Els repartiments són un perfil orientatiu de la mobilitat metropolitana, no microdades oficials per línia.</p>
+    <div class="sub" data-r><h3>Tres friccions en canviar de xarxa</h3><p>El que vam trobar en creuar horaris, bitllets i fluxos amb el moment del transbordament.</p></div>
+    <table class="friccion" data-r><thead><tr><th scope="col">Fricció</th><th scope="col">Què li passa a la persona</th><th scope="col">Què diuen les dades</th></tr></thead><tbody>
+      <tr><th scope="row">Pagament</th><td><b>Què li passa a la persona</b><span>Por que la validadora descompti un viatge extra en canviar de tram.</span></td><td><b>Què diuen les dades</b><span>Pics de 7 a 9 h i de 17 a 19 h, amb trams cada 5 minuts al tronc del Trambaix.</span></td></tr>
+      <tr><th scope="row">Informació</th><td><b>Què li passa a la persona</b><span>Ningú no avisa de l’estat de la connexió abans de baixar del vagó.</span></td><td><b>Què diuen les dades</b><span>El 28 % dels viatges uneix el Baix Llobregat amb Barcelona, i el 19 %, l’eix Besòs-Badalona.</span></td></tr>
+      <tr><th scope="row">Espai</th><td><b>Què li passa a la persona</b><span>Les marquesines es van pensar per a parades de pas, no per a grans nodes.</span></td><td><b>Què diuen les dades</b><span>A Francesc Macià, Verdaguer i Glòries es creuen viatges llargs i curts.</span></td></tr>
+    </tbody></table>
+    <div class="sub" data-r><h3>Dues maneres de dependre del pròxim tram</h3><p>La Núria necessita que tot encaixi. En Marc, saber-ho abans de sortir.</p></div>
+    <ul class="personas dos" data-r>
+        <li><h3>Núria Vidal</h3><p class="dato">34 anys, usuària diària</p><p class="fuerte">«Vull arribar a l’oficina sense pensar: que el tramvia hi sigui cada pocs minuts i enllaci bé amb el metro.»</p><p>Va de Cornellà a Barcelona entre setmana, amb horaris fixos i una rutina que no admet sorpreses.</p></li>
+        <li><h3>Marc Roca</h3><p class="dato">21 anys, estudiant connectat</p><p class="fuerte">«Si l’app em diu quan arriba el pròxim, organitzo la meva vida.»</p><p>Va del Besòs a la UPC dos o tres dies per setmana amb la T-jove. Molt digital i atent al cost.</p></li>
+      </ul>
+    <div class="sub" data-r><h3>Avui, el pitjor moment del viatge és validar</h3><p>El customer journey actual recorre cinc etapes. Cap no acaba bé: s’arriba al destí amb el dubte de si han cobrat de més.</p></div>
+    <div class="viaje" data-r>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 18C20 18 20 49 30 49S40 93 50 93 60 43 70 43 80 61 90 61"/></svg>
+      <ol><li style="--y:18"><b>Planificar</b><span>Confusió</span></li><li style="--y:49"><b>Esperar</b><span>Estrès</span></li><li style="--y:93" class="critico"><b>Validar</b><span>Ansietat i frustració</span></li><li style="--y:43"><b>Viatjar</b><span>Incertesa</span></li><li style="--y:61"><b>Arribar</b><span>Desconfiança</span></li></ol>
+    </div>
+  </section>
+
+  <section class="caja claro">
+    <div class="sub primero" data-r><h2>El servei sencer, no només l’app</h2><p>El service blueprint connecta el que fa la persona amb el que passa al darrere.</p></div>
+    <div class="tira" tabindex="0" role="region" aria-label="Service blueprint" data-r><table class="blueprint"><thead><tr><td></td><th scope="col">Planificar</th><th scope="col">Esperar</th><th scope="col">Validar</th><th scope="col">Viatjar</th></tr></thead><tbody><tr><th scope="row">Accions de l’usuari</th><td>Planifica el viatge i consulta horaris</td><td>Va a la parada i espera el tram</td><td>Puja i valida el títol</td><td>Viatja, baixa i fa el transbordament</td></tr><tr><th scope="row">El que veu</th><td>App, web i informació d’accessibilitat</td><td>Pantalles de pròxims trams i mapes de línies</td><td>Validadores, portes i conductor</td><td>Pantalles interiors, anuncis i senyalització</td></tr><tr><th scope="row">El que no veu</th><td>Coordinació de la flota en temps real</td><td>Freqüències i control central</td><td colspan="2">Manteniment de vies i catenàries, i supervisió de seguretat</td></tr><tr><th scope="row">El que ho sosté</th><td>Control de trànsit i integració tarifària</td><td>Senyalització i ticketing integrat (ATM)</td><td colspan="2">Manteniment de la flota i sistema d’energia elèctrica</td></tr></tbody></table></div>
+  </section>
+
+  <section class="caja">
+    <div class="cab" data-r>
+      <div><p class="fase">2. Idear</p><h2>Una millora per a cada etapa</h2></div>
+      <p>Vam partir dels punts de dolor del journey i vam buscar, etapa per etapa, què trauria el dubte.</p>
+    </div>
+    <ul class="cinco tarjetas" data-r>
+        <li><h3>Planificar</h3><p>Un motor de rutes únic que mostri el transbordament com un sol trajecte.</p></li>
+        <li><h3>Esperar</h3><p>Codis de color i tòtems grans que ordenin l’andana.</p></li>
+        <li><h3>Validar</h3><p>Un senyal visual i sonor inequívoc de «cost zero».</p></li>
+        <li><h3>Viatjar</h3><p>Pantalles a bord sincronitzades amb tota la xarxa.</p></li>
+        <li><h3>Arribar</h3><p>Un tancament a l’app que confirmi l’estalvi i permeti avisar d’un error.</p></li>
+      </ul>
+  </section>
+
+  <section class="caja oscura media">
+    <div class="cab" data-r>
+      <div><p class="fase">3. Decidir</p><h2>I si el transbordament s’expliqués sol?</h2></div>
+      <p>Aquesta va ser la direcció: portar a prototip les millores que repeteixen un mateix missatge en cada punt del viatge, digital o físic.</p>
+    </div>
+    <ul class="cuatro linea" data-r>
+        <li><h3>Al mòbil</h3><p>Filtres per línia, viatge en directe i alternatives davant d’una incidència.</p></li>
+        <li><h3>A la parada</h3><p>Marquesina amb mapa de la xarxa i panell amb ocupació i temps.</p></li>
+        <li><h3>A bord</h3><p>Pantalla que avisa que no cal revalidar.</p></li>
+        <li><h3>En comprar</h3><p>Màquina que aclareix què inclou cada bitllet.</p></li>
+      </ul>
+  </section>
+
+  <section class="caja">
+    <div class="cab" data-r>
+      <div><p class="fase">4. Prototipar</p><h2>Cada pantalla respon a una fricció</h2></div>
+      <p>Vam prototipar a Figma l’app i quatre suports físics. Aquesta va ser la part que vaig liderar.</p>
+    </div>
+    <ul class="cinco moviles" data-r>
+        <li><img src="/assets/img/tram/filtros.webp" width="690" height="1497" loading="lazy" alt="Mapa amb filtres per línia; només el tram T4 està actiu"><p class="dato">Fricció d’informació</p><h3>Filtres per línia</h3><p>Metro, tram o bus: es veu només el que serveix per decidir.</p></li>
+        <li><img src="/assets/img/tram/directo.webp" width="690" height="1497" loading="lazy" alt="Viatge en directe: arribada a les 10:18, en 12 minuts i 5 parades"><p class="dato">Fricció d’espai</p><h3>Viatge en directe</h3><p>Hora d’arribada, parades que falten i ocupació del vagó.</p></li>
+        <li><img src="/assets/img/tram/incidencia.webp" width="690" height="1497" loading="lazy" alt="Avís d’incidència tècnica entre Glòries i Verdaguer"><p class="dato">Fricció d’informació</p><h3>Avís d’incidència</h3><p>Què passa, quant durarà i si afecta el teu viatge.</p></li>
+        <li><img src="/assets/img/tram/alternativa.webp" width="690" height="1497" loading="lazy" alt="Ruta alternativa amb bus pont entre Glòries i Verdaguer"><p class="dato">Fricció d’informació</p><h3>Ruta alternativa</h3><p>Bus pont, vuit minuts més i sense cost.</p></li>
+        <li><img src="/assets/img/tram/validado.webp" width="690" height="1497" loading="lazy" alt="Pantalla de transbordament validat"><p class="dato">Fricció de pagament</p><h3>Transbordament validat</h3><p>Una confirmació clara que acaba amb el dubte.</p></li>
+      </ul>
+    <div class="sub" data-r><h3>I fora del mòbil, el mateix missatge</h3></div>
+    <div class="soportes" data-r>
+      <figure class="s-a-bordo"><img src="/assets/img/tram/a-bordo.webp" width="1538" height="588" loading="lazy" alt="Pantalla del vagó: pròxima parada, Marina, i transbordament unificat"><figcaption><p class="dato">Dins del vagó</p><h3>Pantalla a bord</h3><p>Pròxima parada, connexions i una frase clau: no cal revalidar.</p></figcaption></figure>
+      <figure class="s-panel"><img src="/assets/img/tram/panel.webp" width="1258" height="885" loading="lazy" alt="Panell d’arribades de Marina, andana B: T4 en 2 i 9 minuts, T5 en 14"><figcaption><p class="dato">A l’andana</p><h3>Panell d’arribades</h3><p>Temps, ocupació i transbordament sense cost.</p></figcaption></figure>
+      <figure class="s-marquesina"><img src="/assets/img/tram/marquesina.webp" width="912" height="1214" loading="lazy" alt="Marquesina amb el mapa de les línies T1 a T6 i el punt Ets aquí"><figcaption><p class="dato">A la parada</p><h3>Marquesina digital</h3><p>Un mapa de les sis línies amb un «Ets aquí», el pròxim tram i el transbordament disponible.</p></figcaption></figure>
+      <figure class="s-maquina"><img src="/assets/img/tram/maquina.webp" width="981" height="1123" loading="lazy" alt="Màquina de bitllets amb quatre títols i l’avís de transbordament inclòs"><figcaption><p class="dato">Abans de pujar</p><h3>Màquina de bitllets</h3><p>Quatre títols a la vista i un aclariment abans de pagar: el transbordament està inclòs durant 75 minuts.</p></figcaption></figure>
+    </div>
+    <div class="sub" data-r><h3>Així es viuria al carrer</h3><p>El mateix missatge a l’andana, al vagó i a la mà.</p></div>
+    <div class="contexto" data-r>
+      <img src="/assets/img/tram/foto-panel-2000.webp" srcset="/assets/img/tram/foto-panel-1000.webp 1000w, /assets/img/tram/foto-panel-2000.webp 2000w" sizes="(max-width: 1440px) 86vw, 1250px" width="2000" height="1125" loading="lazy" alt="Panell d’arribades a l’andana de Marina, amb un tram de la T4 arribant">
+      <img src="/assets/img/tram/foto-vagon-1500.webp" srcset="/assets/img/tram/foto-vagon-800.webp 800w, /assets/img/tram/foto-vagon-1500.webp 1500w" sizes="(max-width: 700px) 86vw, 720px" width="1500" height="1006" loading="lazy" alt="Pantalla dins del vagó: pròxima parada, Marina, i no cal revalidar">
+      <img src="/assets/img/tram/foto-movil-848.webp" width="848" height="768" loading="lazy" alt="Una mà sosté el mòbil amb l’avís d’incidència dins del tram">
+    </div>
+    <p class="referencia">Fotomuntatges fets amb IA a partir de les nostres pantalles.</p>
+  </section>
+
+  <section class="caja oscura">
+    <div class="cab" data-r>
+      <div><p class="fase">5. Validar</p><h2>El mateix viatge, abans i després</h2></div>
+      <p>Comparem el customer journey actual amb el redissenyat. És la millora que esperem: falta contrastar-la amb un test d’usuaris.</p>
+    </div>
+    <ul class="tres linea" data-r>
+        <li><h3>Validar: de l’ansietat a l’alleujament</h3><p class="rosa">Abans</p><p>«He de tornar a passar la targeta aquí? La gent empeny i la màquina no diu res clar.»</p><p class="menta">Després</p><p class="fuerte">«Ai, sort, hi posa zero euros.»</p></li>
+        <li><h3>Viatjar: de la incertesa al control</h3><p class="rosa">Abans</p><p>«Espero no haver-me passat de parada. La pantalla està mig apagada.»</p><p class="menta">Després</p><p class="fuerte">«Que bé que la pantalla del vagó confirmi que encara soc a la zona de transbordament unificat.»</p></li>
+        <li><h3>Arribar: del dubte a la confiança</h3><p class="rosa">Abans</p><p>«Em sembla que avui m’han cobrat de més en el transbordament.»</p><p class="menta">Després</p><p class="fuerte">«M’ha arribat l’avís al mòbil: 0 €. Tant de bo tot el transport de Barcelona funcionés així.»</p></li>
+      </ul>
+    <p class="referencia">Els pensaments són del customer journey que va escriure l’equip, no cites d’entrevistes.</p>
+  </section>
+
+  <section class="caja claro">
+    <div data-r class="primero"><h2>Amb unir les vies no n’hi ha prou. També cal unir el pagament, la informació i l’espera.</h2>
+    <p>La resposta no és una pantalla, sinó un servei: cinc suports que repeteixen el mateix missatge just quan cal.</p></div>
+    <div class="sub" data-r><h3>El que ve ara</h3></div>
+    <ul class="tres linea" data-r>
+        <li><h3>Provar-ho amb usuaris</h3><p>Comprovar si la por a validar baixa de debò.</p></li>
+        <li><h3>Un so per a «cost zero»</h3><p>Una validació gratuïta que soni diferent d’un cobrament.</p></li>
+        <li><h3>Avisar abans de sortir</h3><p>Alertes a l’inici del mòbil, des de casa.</p></li>
+      </ul>
+    <div class="botones"><a class="boton" href="proyectos"><span>Veure més projectes</span><svg class="icono icono-der" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a><a class="boton" href="contacto">En parlem?</a></div>
+    <p class="referencia">Projecte del Màster en Disseny d’Experiència d’Usuari de la UNIR, no encarregat per TRAM. Vam fer servir Claude per a material gràfic de suport i referències de pantalles, i Gemini per reformular textos.</p>
+  </section>
+
+</main>
+<footer class="caja pie">
+  <svg class="pie-flor" viewBox="0 0 393 422" aria-hidden="true"><path class="petalos" d="M392.24 223.87C388.46 253.78 367.57 271.35 337.4 271.13C329.82 271.08 323.01 270.46 315.15 269.1C331.27 291.11 345.01 316.27 345.49 343.61C346.42 395.12 294.99 427.08 247.11 421.34C216.97 417.73 197.96 397.47 199.11 366.36C199.56 354.12 203.25 343.71 206.62 331.19C195.77 345.84 183.04 356.04 167.19 363.52C138.11 377.26 110.27 386.47 77.75 383.3C62.79 381.83 49.14 376.46 37.85 367.15C10.28 344.38 8.32 304.58 32.59 278.39C42.99 267.18 56.5 260.12 71.51 255.75C85.87 251.58 99.98 251.24 115.89 251.05C105.95 246.84 96.86 243.31 87.69 237.85C66.36 225.15 46.98 210.12 30.26 191.8C14.66 174.69 -3.29 149.39 0.52 126.24C3.16 110.13 16.06 97.97 31.64 94.05C42.18 91.38 52.31 91.69 63.02 92.29C82.7 93.39 100.53 98.89 117.53 108.95C136.74 120.33 153.31 134.27 169.19 149.85C173.21 153.79 176.68 157.79 181.43 161.07C159.8 130.46 137.55 92.8 140.49 55.43C142.32 32.04 155.36 12.4 177.47 4.29C197.65 -3.1 219.51 -0.75 238.36 9.85C256.45 20.02 269.46 36.29 277.08 55.6C289.1 86.11 287.31 121.05 280.07 154.18C289.4 145.62 297.79 138.09 308.92 133.29C333.7 122.6 357.29 131.37 373.06 152.46C388.34 172.92 395.45 198.46 392.24 223.87Z"/></svg>
+  <div class="pie-saludo"><h2>Creem el teu disseny a mida?</h2><a class="boton" href="crearmiweb#tu-idea"><span>Explica’m la teva idea</span><svg class="icono icono-der" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a></div>
+  <div class="pie-columnas">
+    <div><h2>Seccions</h2><ul><li><a href="/ca/">Inici</a></li><li><a href="proyectos" aria-current="true">Projectes</a></li><li><a href="crearmiweb">Crear el meu web</a></li><li><a href="sobremi">Sobre mi</a></li><li><a href="contacto">Contacte</a></li></ul></div>
+    <div><h2>Casos d’estudi</h2><ul><li><a href="cecotec">Cecotec</a></li><li><a href="tram" aria-current="page">Tram Barcelona</a></li><li><a href="fittrack">FitTrack</a></li></ul></div>
+    <div><h2>Ajuda</h2><ul><li><a href="crearmiweb#preguntas">Preguntes freqüents</a></li><li><a href="privacidad">Privacitat</a></li></ul></div>
+    <div><h2>Contacte</h2><ul><li><a href="contacto">Formulari</a></li><li><a href="mailto:claudiahanscontact@gmail.com">claudiahanscontact@gmail.com</a></li><li><a href="https://www.linkedin.com/in/cl%C3%A0udia-hans-9849302b9/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+    <div><h2>Ubicació</h2><p>La Garriga, Barcelona</p><p>Treballo al Vallès Oriental i a Barcelona</p></div>
+  </div>
+  <div class="pie-final"><p>© 2027 Clàudia Hans</p><p>Disseny UX, gràfic i pàgines web</p></div>
+</footer>
+<div class="acceso">
+  <div class="acceso-panel" id="acceso-panel" role="dialog" aria-labelledby="acceso-t" hidden>
+    <h2 id="acceso-t">Accessibilitat</h2>
+    <fieldset><legend>Aparença</legend><div class="segmentos"><label class="chip"><input type="radio" name="tema" value="auto" checked><span>Automàtica</span></label><label class="chip"><input type="radio" name="tema" value="claro"><span>Clara</span></label><label class="chip"><input type="radio" name="tema" value="oscuro"><span>Fosca</span></label></div></fieldset>
+    <fieldset><legend>Mida del text</legend><div class="segmentos"><label class="chip"><input type="radio" name="texto" value="normal" checked><span>Normal</span></label><label class="chip"><input type="radio" name="texto" value="grande"><span>Gran</span></label><label class="chip"><input type="radio" name="texto" value="enorme"><span>Molt gran</span></label></div></fieldset>
+    <label class="interruptor"><span>Reduir animacions</span><input type="checkbox" role="switch" name="calma"></label>
+    <button class="restablecer" type="button"><span>Restablir</span></button>
+  </div>
+  <button class="acceso-boton" type="button" aria-expanded="false" aria-controls="acceso-panel" aria-label="Opcions d’accessibilitat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.4" r="1.9"/><path d="M4.5 9c5 1.6 10 1.6 15 0M12 10.2v4.6M8.6 21l3.4-6.2 3.4 6.2"/></svg></button>
+</div>
+<script src="/script.js?v=a1901520"></script>
+<script src="/accesibilidad.js?v=493a3a84"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a7e15aa898a54c9592fdc61e0f3ca926"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
